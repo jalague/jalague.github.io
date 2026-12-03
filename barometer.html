@@ -4,32 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Bean Boy Barometer — John LaGue</title>
-<meta name="description" content="A quick self-assessment across the six SLEEPS pillars: sleep, love, exercise, engaging your brain, plants, and stopping health detractors.">
+<meta name="description" content="A five-minute, evidence-weighted self-assessment built on the SLEEPS pillars and the Bean Boy Order of Operations. Get a score, your current step, and the moves worth the most points for you.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400..800;1,400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
-  .quiz-wrap { max-width: 660px; margin: 0 auto; }
+  [hidden] { display: none !important; }
+  .quiz-wrap { max-width: 700px; margin: 0 auto; }
+
+  /* intro */
+  .how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 0 0 30px; }
+  .how-card { background: var(--paper-2); border-radius: var(--radius); padding: 14px 16px; }
+  .how-card strong { display: block; font-size: 15px; margin-bottom: 2px; }
+  .how-card span { font-size: 14px; color: var(--stone); line-height: 1.45; display: block; }
+  .last-run { font-size: 14px; color: var(--stone); margin-top: 14px; }
+
+  /* quiz */
   .progress-rail { height: 4px; background: var(--paper-2); border-radius: 99px; overflow: hidden; margin: 22px 0 8px; }
   .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width .35s ease; }
-  .progress-meta { display: flex; justify-content: space-between; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--stone); margin-bottom: 28px; }
-  .pillar-tag { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+  .progress-meta { display: flex; justify-content: space-between; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--stone); margin-bottom: 26px; }
+  .pillar-tag { display: inline-flex; align-items: baseline; gap: 9px; margin-bottom: 10px; flex-wrap: wrap; }
   .pillar-letter { font-size: 26px; font-weight: 800; color: var(--accent); line-height: 1; }
-  .pillar-name { font-size: 15px; font-weight: 500; color: var(--stone); }
-  .q-text { font-size: 23px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; margin: 0 0 22px; }
-  .opts { display: grid; gap: 10px; }
+  .pillar-name { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .pillar-step { font-size: 13.5px; color: var(--stone); }
+  .q-text { font-size: 23px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; margin: 0 0 8px; }
+  .q-sub { font-size: 15px; color: var(--stone); margin: 0 0 18px; }
+  .opts { display: grid; gap: 10px; margin-top: 18px; }
   .opt {
     text-align: left; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 15px 18px; font: inherit; font-size: 16px; color: var(--ink); cursor: pointer;
+    padding: 14px 18px; font: inherit; font-size: 16px; color: var(--ink); cursor: pointer;
     display: flex; align-items: center; gap: 13px; transition: border-color .12s, background .12s;
   }
-  .opt:hover { border-color: var(--accent); background: #fff; }
+  .opt:hover { border-color: var(--accent); }
   .opt .dot { width: 15px; height: 15px; border-radius: 99px; border: 2px solid var(--line); flex: none; }
+  .opt.box .dot { border-radius: 3px; }
   .opt:hover .dot { border-color: var(--accent); }
-  .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
+  .opt.sel { border-color: var(--accent); background: #f4f7fc; }
+  .opt.sel .dot { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 2px #fff; }
+  .opt .key { margin-left: auto; font-size: 12px; color: #a3abb8; font-variant-numeric: tabular-nums; }
+  .multi-row { display: flex; justify-content: flex-end; margin-top: 14px; }
+  .why { margin: 18px 0 0; }
+  .why summary { cursor: pointer; font-size: 14.5px; font-weight: 600; color: var(--accent); list-style: none; display: inline-flex; gap: 6px; align-items: center; }
+  .why summary::-webkit-details-marker { display: none; }
+  .why summary::before { content: "+"; font-weight: 500; width: 10px; }
+  .why[open] summary::before { content: "\2212"; }
+  .why-body { font-size: 14.5px; color: var(--stone); background: var(--paper-2); border-radius: var(--radius); padding: 12px 16px; margin-top: 8px; line-height: 1.55; }
+  .why-src { display: block; margin-top: 8px; font-size: 13px; }
+  .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; gap: 12px; }
   .link-btn { background: none; border: none; font: inherit; font-size: 14.5px; color: var(--stone); cursor: pointer; padding: 6px 0; }
   .link-btn:hover { color: var(--accent); }
+  .nav-right { display: flex; gap: 18px; }
 
   /* result card */
   .card-shell { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
@@ -37,23 +62,76 @@
   .score-num { font-size: 58px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; color: var(--accent); letter-spacing: -.02em; }
   .score-of { font-size: 16px; color: var(--stone); }
   .rank { font-size: 25px; font-weight: 800; letter-spacing: -.02em; margin: 12px 0 4px; }
-  .rank-sub { color: var(--stone); font-size: 15.5px; margin: 0; }
-  .bars { display: grid; gap: 11px; margin: 26px 0 4px; }
-  .bar-row { display: grid; grid-template-columns: 132px 1fr 34px; align-items: center; gap: 12px; }
+  .rank-sub { color: var(--stone); font-size: 15.5px; margin: 0; max-width: 46ch; }
+  .delta { font-size: 13.5px; color: var(--stone); margin-top: 8px; }
+  .cap-note { font-size: 13.5px; color: #9a4a1f; margin-top: 8px; }
+  .sec-label { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--stone); margin: 28px 0 12px; }
+
+  .ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .rung { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 12px 11px; position: relative; }
+  .rung.current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .rung-n { font-size: 12.5px; color: var(--stone); font-variant-numeric: tabular-nums; }
+  .rung-name { font-size: 14.5px; font-weight: 700; line-height: 1.25; margin: 2px 0 6px; }
+  .rung-pct { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .chip { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 2px 7px; border-radius: 99px; margin-top: 6px; }
+  .chip.ok { background: #e6eef9; color: var(--accent-ink); }
+  .chip.mid { background: #f6eedd; color: #7a5413; }
+  .chip.low { background: #f8e4da; color: #9a4a1f; }
+  .ladder-note { font-size: 14.5px; color: var(--stone); margin: 12px 0 0; }
+  @media (max-width: 600px) { .ladder { grid-template-columns: repeat(2, 1fr); } }
+
+  .bars { display: grid; gap: 11px; }
+  .bar-row { display: grid; grid-template-columns: 150px 1fr 38px; align-items: center; gap: 12px; }
   .bar-label { font-size: 14px; color: var(--stone); }
+  .bar-label b { color: var(--accent); font-weight: 800; margin-right: 6px; }
   .bar-track { display: block; height: 9px; background: var(--paper-2); border-radius: 99px; overflow: hidden; }
   .bar-fill { display: block; height: 100%; border-radius: 99px; background: var(--accent); width: 0; transition: width .7s cubic-bezier(.2,.8,.2,1); }
   .bar-fill.weak { background: #c2703f; }
   .bar-val { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--stone); text-align: right; }
-  .focus-box { background: var(--paper-2); border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; padding: 16px 18px; margin: 24px 0 0; }
-  .focus-box h4 { margin: 0 0 6px; font-size: 15px; }
-  .focus-box p { margin: 0; color: var(--stone); font-size: 14.5px; }
-  .card-foot { display: flex; justify-content: space-between; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--stone); }
+
+  .flags { background: #fbf1eb; border-left: 3px solid #c2703f; border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 18px; margin-top: 24px; }
+  .flags h4 { margin: 0 0 6px; font-size: 15px; color: #7d3812; }
+  .flags ul { margin: 0; padding-left: 18px; font-size: 14.5px; color: #5c3a26; }
+  .flags li { margin: 4px 0; }
+
+  .moves { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: mv; }
+  .move { counter-increment: mv; background: var(--paper-2); border-radius: var(--radius); padding: 14px 16px 14px 50px; position: relative; }
+  .move::before { content: counter(mv); position: absolute; left: 18px; top: 13px; font-weight: 800; font-size: 19px; color: var(--accent); }
+  .move-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .move-head strong { font-size: 15.5px; }
+  .move-pts { font-size: 13px; font-weight: 700; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .move p { margin: 4px 0 0; font-size: 14.5px; color: var(--stone); line-height: 1.5; }
+  .move-tag { font-size: 12.5px; color: var(--stone); }
+
+  .strengths { display: flex; flex-wrap: wrap; gap: 8px; }
+  .strengths span { background: #e6eef9; color: var(--accent-ink); font-size: 13.5px; font-weight: 500; padding: 5px 11px; border-radius: 99px; }
+
+  .card-foot { display: flex; justify-content: space-between; margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--stone); }
   .share-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
   .toast { font-size: 14px; color: var(--accent); margin-top: 10px; min-height: 16px; }
+
+  details.more { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); margin-top: 14px; overflow: hidden; }
+  details.more summary { cursor: pointer; padding: 15px 18px; font-weight: 700; font-size: 16px; list-style: none; display: flex; align-items: center; gap: 10px; }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary::before { content: "+"; color: var(--accent); font-weight: 500; font-size: 20px; line-height: 1; width: 12px; }
+  details.more[open] summary::before { content: "\2212"; }
+  .more-body { padding: 0 20px 18px; font-size: 15px; color: var(--stone); }
+  .more-body ul { padding-left: 18px; margin: 8px 0; }
+  .more-body li { margin: 5px 0; }
+  .bd-group { margin: 14px 0 0; }
+  .bd-group h5 { margin: 0 0 6px; font-size: 14px; color: var(--ink); }
+  .bd-row { display: grid; grid-template-columns: 1fr 90px 36px; gap: 10px; align-items: center; font-size: 13.5px; padding: 3px 0; }
+  .bd-row .bar-track { height: 6px; }
+  .bd-row .bar-fill { transition: none; }
+  .w-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+  .w-table td { padding: 5px 0; border-bottom: 1px solid var(--line); }
+  .w-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+
   @media (max-width: 560px) {
-    .bar-row { grid-template-columns: 96px 1fr 30px; }
+    .bar-row { grid-template-columns: 112px 1fr 32px; }
     .q-text { font-size: 20px; }
+    .card-shell { padding: 22px; }
+    .opt .key { display: none; }
   }
 </style>
 </head>
@@ -81,21 +159,33 @@
     <div id="intro">
       <span class="eyebrow">Self-assessment</span>
       <h2>The Bean Boy Barometer</h2>
-      <p class="section-intro">Twenty-one quick questions across the six <a href="bean-boy.html">SLEEPS</a> pillars — Sleep, Love, Exercise, Engage your brain, Plants, and Stop health detractors. You'll get a score, a breakdown by pillar, and the one thing worth fixing first. Takes about two minutes, and nothing you enter leaves your browser.</p>
+      <p class="section-intro" style="margin-bottom:24px;">A self-check across the six <a href="bean-boy.html">SLEEPS</a> pillars, weighted by my <a href="bean-boy.html">order of operations</a>: stop the bad first, then plants, then movement, then sleep. Pick the simple version (about 40 questions, five minutes) or the deep version, which adds labs and fitness markers for people who already track them. Nothing you enter leaves your browser.</p>
+      <div class="how-grid">
+        <div class="how-card"><strong>Weighted by evidence</strong><span>Smoking counts more than stretching. Sleep consistency counts more than hours.</span></div>
+        <div class="how-card"><strong>Built on the four steps</strong><span>See which step of the order of operations you're actually on.</span></div>
+        <div class="how-card"><strong>Specific next moves</strong><span>The three changes worth the most points for you, plus the why behind every question.</span></div>
+      </div>
       <button class="btn solid" id="startBtn" style="cursor:pointer;">Start the assessment</button>
+      <div class="last-run" id="lastRun" hidden></div>
       <p style="margin-top:18px;"><a class="back-link" href="bean-boy.html">← Read the full framework first</a></p>
     </div>
 
     <!-- QUIZ -->
     <div id="quiz" hidden>
       <div class="progress-rail"><div class="progress-fill" id="pFill"></div></div>
-      <div class="progress-meta"><span id="pCount">Question 1 of 21</span><span id="pPct">0%</span></div>
-      <div class="pillar-tag"><span class="pillar-letter" id="pLetter">S</span><span class="pillar-name" id="pName">Sleep</span></div>
+      <div class="progress-meta"><span id="pCount">Question 1</span><span id="pPct">0%</span></div>
+      <div class="pillar-tag"><span class="pillar-letter" id="pLetter">S</span><span class="pillar-name" id="pName">Sleep</span><span class="pillar-step" id="pStep"></span></div>
       <h3 class="q-text" id="qText">—</h3>
-      <div class="opts" id="opts"></div>
+      <p class="q-sub" id="qSub" hidden></p>
+      <div class="opts" id="opts" role="group"></div>
+      <div class="multi-row" id="multiRow" hidden><button class="btn solid" id="multiNext" style="cursor:pointer;">Continue</button></div>
+      <details class="why" id="why"><summary>Why this matters</summary><div class="why-body"><span id="whyText"></span><span class="why-src" id="whySrc"></span></div></details>
       <div class="nav-row">
         <button class="link-btn" id="backBtn">← Back</button>
-        <button class="link-btn" id="restartBtn">Start over</button>
+        <div class="nav-right">
+          <button class="link-btn" id="skipBtn">Skip this one</button>
+          <button class="link-btn" id="restartBtn">Start over</button>
+        </div>
       </div>
     </div>
 
@@ -109,6 +199,8 @@
             <div class="score-num" id="scoreNum">0<span class="score-of"> / 100</span></div>
             <div class="rank" id="rankTitle">—</div>
             <p class="rank-sub" id="rankSub">—</p>
+            <div class="cap-note" id="capNote" hidden></div>
+            <div class="delta" id="delta" hidden></div>
           </div>
           <svg width="74" height="74" viewBox="0 0 74 74" aria-hidden="true" style="flex:none;">
             <circle cx="37" cy="37" r="31" fill="none" stroke="#dde1e8" stroke-width="6"/>
@@ -120,15 +212,25 @@
           </svg>
         </div>
 
+        <div class="flags" id="flags" hidden><h4>Fix these before anything else</h4><ul id="flagList"></ul></div>
+
+        <div class="sec-label">The order of operations</div>
+        <div class="ladder" id="ladder"></div>
+        <p class="ladder-note" id="ladderNote"></p>
+
+        <div class="sec-label">Your next three moves</div>
+        <ol class="moves" id="moves"></ol>
+
+        <div class="sec-label">SLEEPS breakdown</div>
         <div class="bars" id="bars"></div>
 
-        <div class="focus-box">
-          <h4 id="focusTitle">Start here</h4>
-          <p id="focusText">—</p>
+        <div id="strengthWrap">
+          <div class="sec-label">Already nailing</div>
+          <div class="strengths" id="strengths"></div>
         </div>
 
         <div class="card-foot">
-          <span>BEAN BOY BAROMETER</span>
+          <span id="modeTag">BEAN BOY BAROMETER</span>
           <span>johnlague.com/barometer</span>
         </div>
       </div>
@@ -138,7 +240,32 @@
         <button class="btn" id="againBtn" style="cursor:pointer;">Retake</button>
       </div>
       <div class="toast" id="toast"></div>
-      <p style="margin-top:22px; color:var(--stone); font-size:14.5px;">This is a personal framework, not medical advice. If something here worries you, talk to an actual doctor — I'm a guy who likes beans.</p>
+
+      <details class="more">
+        <summary>Every answer, scored</summary>
+        <div class="more-body" id="breakdown"></div>
+      </details>
+
+      <details class="more">
+        <summary>How the scoring works</summary>
+        <div class="more-body">
+          <p>Each pillar gets a weight that follows the order of operations. The four steps carry most of the score; Love and Engage are multipliers on top.</p>
+          <table class="w-table" id="wTable"></table>
+          <ul>
+            <li><strong>Questions are weighted too.</strong> Nicotine is the heaviest item in the whole test. Sleep regularity outweighs sleep hours. Cooking method counts, but lightly, because the evidence is thinner.</li>
+            <li><strong>More isn't always better.</strong> Nine-plus hours of sleep scores below eight. Step targets shift at 60, where the benefit plateaus sooner.</li>
+            <li><strong>Hard caps.</strong> Daily nicotine caps the score at 45, and heavy drinking caps it at 70, no matter how many beans you eat.</li>
+            <li><strong>Next moves are ranked by points you'd gain,</strong> nudged toward earlier steps, with no more than two from the same pillar.</li>
+            <li><strong>Skipped questions don't count against you.</strong> They just drop out, and so do "I don't track it" answers in the deep version.</li>
+            <li><strong>Two versions, two ceilings.</strong> The deep version adds ApoB, Lp(a), A1c, fiber grams, protein per kg, VO2 max, resting heart rate, cardio structure, and sleep setup. Top answers are split finer too (LDL under 55, blood pressure under 110), so a perfect score is harder to reach. Compare deep scores with deep scores.</li>
+            <li><strong>Vague answers get a follow-up.</strong> "Occasionally" or "sometimes" asks how often, and the follow-up sets the score.</li>
+          </ul>
+          <p style="margin-bottom:4px;">The people I trust most on this, and the studies behind the weights:</p>
+          <ul id="srcList"></ul>
+        </div>
+      </details>
+
+      <p style="margin-top:22px; color:var(--stone); font-size:14.5px;">This is a personal framework, not medical advice. If something here worries you, talk to an actual doctor. I'm a guy who likes beans.</p>
     </div>
 
   </div>
@@ -161,207 +288,978 @@
       <a href="https://github.com/jalague/">GitHub</a>
       <a href="downloads/john-lague-resume.pdf">Resume</a>
     </div>
-    <div class="copyright">&copy; johnlague.com, Pittsburgh, PA. Last updated Oct 28, 2026.</div>
+    <div class="copyright">&copy; johnlague.com, Pittsburgh, PA. Last updated Dec 2, 2026.</div>
   </div>
 </footer>
 
 <script>
 (function () {
-  var QUESTIONS = [
-    // --- Sleep ---
-    { p:"S", pillar:"Sleep", q:"How many hours do you sleep on a typical night?",
-      opts:[["Under 6",0],["6 to 7",1],["7 to 8",2],["8 or more",3]] },
-    { p:"S", pillar:"Sleep", q:"How consistent are your bedtime and wake time?",
-      opts:[["All over the place",0],["Weekdays only",1],["Mostly consistent",2],["Same time every day",3]] },
-    { p:"S", pillar:"Sleep", q:"How often do you wake up feeling rested?",
-      opts:[["Rarely",0],["Some mornings",1],["Most mornings",2],["Almost always",3]] },
+  "use strict";
 
-    // --- Love ---
-    { p:"L", pillar:"Love", q:"How often do you have meaningful contact with family or close friends?",
-      opts:[["Rarely",0],["Monthly",1],["Weekly",2],["Most days",3]] },
-    { p:"L", pillar:"Love", q:"Are you spending time on a passion project right now?",
-      opts:[["Nothing going",0],["Thinking about one",1],["Dabbling here and there",2],["Yes, regularly",3]] },
-    { p:"L", pillar:"Love", q:"How often do you give generously — money, time, or help?",
-      opts:[["Rarely",0],["Once in a while",1],["Regularly",2],["It's a habit",3]] },
-
-    // --- Exercise ---
-    { p:"E", pillar:"Exercise", q:"Roughly how many steps do you get on a typical day?",
-      opts:[["Under 4k",0],["4k to 6k",1],["6k to 8k",2],["8k or more",3]] },
-    { p:"E", pillar:"Exercise", q:"How often do you strength train?",
-      opts:[["Rarely or never",0],["Once a week",1],["Twice a week",2],["Three or more",3]] },
-    { p:"E", pillar:"Exercise", q:"How often do you get vigorous cardio — enough to be out of breath?",
-      opts:[["Rarely or never",0],["Once a week",1],["Twice a week",2],["Three or more",3]] },
-    { p:"E", pillar:"Exercise", q:"How often do you stretch or do mobility work?",
-      opts:[["Basically never",0],["Occasionally",1],["A few times a week",2],["Daily",3]] },
-
-    // --- Engage your brain ---
-    { p:"G", pillar:"Engage", q:"How often do you read books?",
-      opts:[["Rarely",0],["A few times a month",1],["A few times a week",2],["Daily",3]] },
-    { p:"G", pillar:"Engage", q:"How often do you meditate or sit quietly on purpose?",
-      opts:[["Never",0],["Occasionally",1],["A few times a week",2],["Daily",3]] },
-    { p:"G", pillar:"Engage", q:"Are you actively learning a skill that keeps getting harder?",
-      opts:[["Not right now",0],["Casually",1],["Yes, on and off",2],["Yes, deliberately",3]] },
-
-    // --- Plants ---
-    { p:"P", pillar:"Plants", q:"How often do you eat legumes — beans, lentils, chickpeas?",
-      opts:[["Almost never",0],["Once a week",1],["A few times a week",2],["Most days",3]] },
-    { p:"P", pillar:"Plants", q:"How much color and variety is on your plate — greens, berries, herbs, spices?",
-      opts:[["Pretty beige",0],["Some variety",1],["Good variety",2],["Across the rainbow, daily",3]] },
-    { p:"P", pillar:"Plants", q:"How often do you eat whole grains, nuts, or seeds?",
-      opts:[["Rarely",0],["Once a week",1],["A few times a week",2],["Most days",3]] },
-    { p:"P", pillar:"Plants", q:"How often do you spend real time outdoors in nature?",
-      opts:[["Rarely",0],["Monthly",1],["Weekly",2],["Most days",3]] },
-
-    // --- Stop health detractors ---
-    { p:"X", pillar:"Stop", q:"How much alcohol do you drink?",
-      opts:[["Regularly",0],["Weekly",1],["A few times a year",2],["None",3]] },
-    { p:"X", pillar:"Stop", q:"How often do you eat ultra-processed foods?",
-      opts:[["Most meals",0],["Most days",1],["Occasionally",2],["Rarely or never",3]] },
-    { p:"X", pillar:"Stop", q:"How often do you eat red or processed meat — bacon, deli meat, steak?",
-      opts:[["Most days",0],["A few times a week",1],["Occasionally",2],["Rarely or never",3]] },
-    { p:"X", pillar:"Stop", q:"Do you wear sunscreen and protect your skin from UV?",
-      opts:[["Never think about it",0],["Only at the beach",1],["Most sunny days",2],["Daily, SPF 30+",3]] }
-  ];
-
-  var PILLARS = {
-    S:{ name:"Sleep", letter:"S",
-        fix:"Anchor your wake time first — same time every day, weekends included. Consistency does more than any supplement or gadget." },
-    L:{ name:"Love", letter:"L",
-        fix:"Put one recurring thing on the calendar: a standing call, a weekly dinner, a volunteer shift. Strong bonds are one of the most reliable longevity signals we have." },
-    E:{ name:"Exercise", letter:"E",
-        fix:"Start with steps — they're the cheapest win. Then add two full-body strength sessions a week with progressive overload." },
-    G:{ name:"Engage", letter:"E",
-        fix:"Ten pages a day beats an ambitious plan you abandon. Pick something slightly too hard and let it get easier." },
-    P:{ name:"Plants", letter:"P",
-        fix:"Add beans. Legumes sit at the top of the life-expectancy charts, they're cheap, and they're the single easiest upgrade on this list." },
-    X:{ name:"Stop detractors", letter:"S",
-        fix:"Subtraction beats addition. Pick the one detractor you'd least like to defend out loud and cut it first — that's step one of the order of operations for a reason." }
+  /* ------------------------------------------------------------------
+     Sources
+     ------------------------------------------------------------------ */
+  var SRC = {
+    bb:       { t: "Bean Boy Order of Operations", u: "bean-boy.html" },
+    dd:       { t: "Greger, Daily Dozen", u: "https://nutritionfacts.org/daily-dozen/" },
+    hnta:     { t: "Greger, How Not to Age", u: "https://nutritionfacts.org/topics/anti-aging" },
+    sun:      { t: "Greger on sunscreen and skin aging", u: "https://nutritionfacts.org/video/the-single-most-important-thing-for-anti-aging-skin-care/" },
+    nms:      { t: "Nutrition Made Simple (Dr. Gil Carvalho)", u: "https://www.youtube.com/@NutritionMadeSimple" },
+    stan:     { t: "Dr. Brad Stanfield on supplements", u: "https://drstanfield.com/blogs/articles/the-only-three-supplements-doctor-brad-takes" },
+    fadnes:   { t: "Fadnes et al., PLoS Med 2022", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8824353/" },
+    paluch:   { t: "Paluch et al., Lancet Public Health 2022 (steps)", u: "https://pubmed.ncbi.nlm.nih.gov/35247352/" },
+    mands:    { t: "Mandsager et al., JAMA Netw Open 2018 (fitness)", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6324439/" },
+    windred:  { t: "Windred et al., Sleep 2023 (sleep regularity)", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10782501/" },
+    ssass:    { t: "SSaSS salt substitute trial, NEJM 2021", u: "https://acc.org/Latest-in-Cardiology/Clinical-Trials/2021/08/26/01/19/SSaSS" },
+    sprint:   { t: "SPRINT blood pressure trial, NEJM 2015", u: "https://www.nejm.org/doi/full/10.1056/NEJMoa1511939" },
+    reynolds: { t: "Reynolds et al., Lancet 2019 (fiber)", u: "https://pubmed.ncbi.nlm.nih.gov/30638909/" },
+    holt:     { t: "Holt-Lunstad et al., PLoS Med 2010 (relationships)", u: "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1000316" },
+    levine:   { t: "Levine et al., Cell Metab 2014 (protein)", u: "https://pubmed.ncbi.nlm.nih.gov/24606898/" },
+    aha:      { t: "American Heart Association on ultra-processed food", u: "https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/nutrition-basics/are-ultraprocessed-foods-good-or-bad" }
   };
 
-  // second E maps to "Engage" bucket
-  function bucket(q){ return (q.pillar === "Engage") ? "G" : q.p; }
+  /* ------------------------------------------------------------------
+     Pillars. Weights follow the order of operations.
+     ------------------------------------------------------------------ */
+  var PILLARS = {
+    X: { name: "Stop the bad",      short: "Stop detractors", letter: "S", step: 1, w: 26, boost: 1.20 },
+    P: { name: "Plants",            short: "Plants",          letter: "P", step: 2, w: 22, boost: 1.10 },
+    E: { name: "Exercise",          short: "Exercise",        letter: "E", step: 3, w: 22, boost: 1.05 },
+    S: { name: "Sleep",             short: "Sleep",           letter: "S", step: 4, w: 14, boost: 1.00 },
+    L: { name: "Love",              short: "Love",            letter: "L", step: 0, w: 10, boost: 0.95 },
+    G: { name: "Engage your brain", short: "Engage",          letter: "E", step: 0, w: 6,  boost: 0.90 }
+  };
+  var STEP_ORDER = ["X", "P", "E", "S"];
+  var SLEEPS_ORDER = ["S", "L", "E", "G", "P", "X"];
 
-  var idx = 0, answers = [];
-  var $ = function(id){ return document.getElementById(id); };
+  function o(t, s, extra) { var r = { t: t, s: s }; if (extra) for (var k in extra) r[k] = extra[k]; return r; }
 
-  function show(which){
-    ["intro","quiz","result"].forEach(function(s){ $(s).hidden = (s !== which); });
+  function plantHeavy(a) {
+    return a.protsrc === 0 || a.plate === 0;
   }
 
-  function render(){
-    var q = QUESTIONS[idx];
-    $("pLetter").textContent = PILLARS[bucket(q)].letter;
-    $("pName").textContent = PILLARS[bucket(q)].name;
+  /* ------------------------------------------------------------------
+     Questions, in order-of-operations order.
+     w = weight within its pillar. s = 0..1 score for an answer.
+     ------------------------------------------------------------------ */
+  var Q = [
+    { id: "age", p: null, q: "First, roughly how old are you?",
+      sub: "A few targets, like steps and protein, shift with age. This isn't scored.",
+      opts: [o("Under 40", null), o("40 to 59", null), o("60 or older", null)] },
+
+    { id: "mode", p: null, q: "How deep do you want to go?",
+      sub: "The deep version adds lab numbers and fitness markers for people who track them. Not sure? Keep it simple.",
+      opts: [
+        o("Keep it simple: about 40 questions, 5 minutes", null),
+        o("Go deep: I know my numbers and want the optimizer version (about 50 questions)", null)
+      ] },
+
+    /* ---------------- Step 1: Stop the bad ---------------- */
+    { id: "smoke", p: "X", w: 5, k: "Nicotine", good: "Nicotine free",
+      q: "Do you smoke, vape, or use nicotine?",
+      opts: [
+        o("Never, or quit 5+ years ago", 1),
+        o("Quit within the last 5 years", 0.8, { tip: "Stay quit. The risk keeps falling every year you're off it." }),
+        o("Occasionally or socially", 0.2, { cap: 70, follow: "smokefreq" }),
+        o("Daily", 0, { cap: 45, flag: "Nicotine is the one to fix first. Nothing else on this list comes close, and quitting pays off at any age.",
+          tip: "Quit, with help. Nicotine replacement or prescription medication makes it much more likely to stick, so talk to your doctor about a plan." })
+      ],
+      tip: "Go to zero. Occasional use still carries real risk, and quitting is the highest-value move on this whole page.",
+      why: "Smoking is the largest preventable risk on this list, which is why it opens step one. Quitting helps at any age, and the benefit grows each year you stay off it.",
+      src: ["bb"] },
+
+    { id: "smokefreq", parent: "smoke", on: 2, p: "X", w: 5, k: "Nicotine", good: "Nicotine free",
+      q: "Roughly how often do you use nicotine?",
+      opts: [
+        o("A few times a year", 0.5, { cap: 85 }),
+        o("Once or twice a month", 0.35, { cap: 80 }),
+        o("About once a week", 0.2, { cap: 70 }),
+        o("Several times a week", 0.1, { cap: 60, flag: "Several times a week is a habit, not an occasion. Getting to zero is the highest-value move on this page." })
+      ],
+      tip: "Go to zero. Even occasional smoking measurably raises heart disease risk, and the habit tends to creep. Quitting is the highest-value move on this page.",
+      why: "There's no safe floor for smoking, but frequency still matters, so an occasional cigar at a wedding isn't scored like a weekly habit.",
+      src: ["bb"] },
+
+    { id: "alcohol", p: "X", w: 3, k: "Alcohol", good: "Little to no alcohol",
+      q: "How much alcohol do you drink?",
+      opts: [
+        o("None", 1), o("1 to 2 drinks a month", 0.9), o("1 to 3 drinks a week", 0.7), o("4 to 7 drinks a week", 0.4), o("8 to 14 drinks a week", 0.15),
+        o("15 or more drinks a week", 0, { cap: 70, flag: "Fifteen or more drinks a week is heavy drinking. Cutting back is worth more than any food change here." })
+      ],
+      tip: "Set a weekly cap below where you are now and build in alcohol-free days. Fewer is better; zero is best.",
+      why: "The old idea that a drink a day protects your heart hasn't held up well; many of those studies counted sick former drinkers as non-drinkers. Less is better, and none is best. I don't drink.",
+      src: ["bb", "hnta"] },
+
+    { id: "procmeat", p: "X", w: 2.5, k: "Processed meat", good: "Little to no processed meat",
+      q: "How often do you eat processed meat?",
+      sub: "Bacon, sausage, deli meat, hot dogs, jerky.",
+      opts: [o("Never", 1), o("A few times a year", 0.95), o("About once a month", 0.8), o("About once a week", 0.45), o("Several times a week", 0.15), o("Daily", 0)],
+      tip: "Swap the deli meat for hummus, smashed white beans, or baked tofu. Pure subtraction with no downside.",
+      why: "The WHO's cancer agency classifies processed meat as a Group 1 carcinogen. The bacon math from my main page: two slices a day is linked to roughly 18% higher colorectal cancer risk.",
+      src: ["bb"] },
+
+    { id: "redmeat", p: "X", w: 1.5, k: "Red meat", good: "Low red meat",
+      q: "How often do you eat unprocessed red meat?",
+      sub: "Beef, pork, lamb.",
+      opts: [o("Never", 1), o("A few times a month or less", 0.9), o("About once a week", 0.7), o("2 to 4 times a week", 0.4), o("Most days", 0.1)],
+      tip: "Make red meat occasional and let lentils or beans take its spot in the chili, tacos, or pasta sauce.",
+      why: "Red meat brings saturated fat and heme iron. In the Fadnes life-expectancy model, eating less red and processed meat was one of the bigger gains, right after adding legumes, whole grains, and nuts.",
+      src: ["fadnes"] },
+
+    { id: "upf", p: "X", w: 2.5, k: "Ultra-processed food", good: "Mostly whole foods",
+      q: "How much of what you eat is ultra-processed junk?",
+      sub: "Soda, chips, candy, fast food, frozen meals, most packaged snacks. Whole-grain bread, canned beans, and plain soy milk don't count.",
+      opts: [o("Almost none: I cook nearly everything from whole foods", 1), o("A little, a few times a week", 0.8), o("Some, most days", 0.55), o("About half", 0.25), o("Most of it", 0)],
+      tip: "Pick your most common packaged snack or drink and replace that one thing. One swap that sticks beats a pantry purge.",
+      why: "\"Ultra-processed\" is a messy category: canned beans and soda can land in the same bucket. What reliably hurts is the junk end, which is usually high in salt, sugar, and saturated fat, low in fiber, and easy to overeat.",
+      src: ["aha", "hnta"] },
+
+    { id: "salt", p: "X", w: 2, k: "Sodium", good: "Low sodium",
+      q: "How would you describe your salt intake?",
+      opts: [
+        o("Low: I barely salt, rarely eat out, or use a potassium salt substitute", 1),
+        o("Moderate: light salting, but restaurant or packaged food a few times a week", 0.6),
+        o("High: salty food most days", 0.2),
+        o("Very high: I salt everything and eat out a lot", 0)
+      ],
+      tip: "Swap your shaker for a potassium-enriched salt substitute and lean on herbs, citrus, and vinegar for flavor. (Skip the substitute if you have kidney disease or take potassium-sparing meds.)",
+      why: "Sodium raises blood pressure. In the SSaSS trial of about 21,000 people, replacing regular salt with a 75/25 sodium/potassium blend lowered strokes, heart events, and deaths. People with kidney disease or on potassium-sparing drugs were excluded, so check with a doctor if that's you.",
+      src: ["ssass", "bb"] },
+
+    { id: "sun", p: "X", w: 1.5, k: "Sun protection", good: "Daily sun protection",
+      q: "How do you handle UV exposure?",
+      opts: [
+        o("Daily SPF 30+, plus hats or shade outside", 1),
+        o("Sunscreen on most sunny or outdoor days", 0.6),
+        o("Only at the beach or on vacation", 0.25),
+        o("I don't really think about it", 0)
+      ],
+      tip: "Put a broad-spectrum SPF 30+ next to your toothbrush and use it every morning, even when it's cloudy. Skip the sprays.",
+      why: "In a randomized trial of 900 adults, people told to use sunscreen daily showed no detectable increase in skin aging over four and a half years, and regular use lowers skin cancer risk. Greger calls daily sunscreen the single most important anti-aging skin habit.",
+      src: ["sun", "bb"] },
+
+    { id: "waist", p: "X", w: 2.5, k: "Waist-to-height", good: "Healthy waist",
+      q: "Measure around your belly button. Is your waist less than half your height?",
+      sub: "Example: at 5'10\" (70 in), half is 35 in.",
+      opts: [
+        o("Yes, comfortably under half", 1),
+        o("Right around half", 0.6),
+        o("More than half", 0.15),
+        o("Not sure", 0.5, { tip: "Grab a tape measure. It takes 30 seconds and it's one of the most useful numbers you can know." })
+      ],
+      tip: "Steps two and three do most of the work here. A plate built mostly from beans, vegetables, and whole grains is hard to overeat.",
+      why: "Excess body fat, especially around the middle, pushes up blood pressure, blood sugar, and cholesterol. Waist-to-height is a better quick check than BMI because it captures where the fat sits.",
+      src: ["bb"] },
+
+    { id: "bp", p: "X", w: 3, k: "Blood pressure", good: "Healthy blood pressure",
+      q: "What was your most recent blood pressure reading?",
+      sub: "Go by the top number. A home cuff average beats a single reading at the doctor's office.",
+      opts: [
+        o("Under 110", 1),
+        o("110 to 119", 0.95),
+        o("120 to 129", 0.7),
+        o("On medication and well controlled", 0.8),
+        o("130 to 139", 0.4),
+        o("140 or higher", 0, { flag: "A reading of 140+ is worth a doctor visit soon. Blood pressure is one of the most treatable risks there is." }),
+        o("Don't know, or not checked in the last year", 0.3, { tip: "Get it checked. A validated home cuff is inexpensive, and high blood pressure has no symptoms until it does damage." })
+      ],
+      tip: "Cut sodium, add potassium-rich plants, and move daily. If you're consistently 130+, talk to your doctor.",
+      why: "High blood pressure is a leading driver of stroke, heart disease, and dementia, and you can't feel it. The categories follow the American Heart Association's, split finer at the top: in the SPRINT trial, aiming for a top number under 120 instead of under 140 prevented more heart events and deaths in higher-risk adults.",
+      src: ["sprint", "bb"] },
+
+    { id: "ldl", p: "X", w: 3, k: "LDL cholesterol", good: "Healthy LDL",
+      q: "What was your most recent LDL cholesterol?",
+      sub: "In mg/dL, from a standard lipid panel.",
+      opts: [
+        o("Under 55", 1),
+        o("55 to 69", 0.95),
+        o("70 to 99", 0.8),
+        o("On medication and at my doctor's target", 0.85),
+        o("100 to 129", 0.55),
+        o("130 to 159", 0.3),
+        o("160 to 189", 0.1, { flag: "An LDL of 160+ deserves a conversation with a doctor. Diet helps a lot, and sometimes medication is the right tool too." }),
+        o("190 or higher", 0, { flag: "An LDL of 190+ can point to familial hypercholesterolemia, a genetic condition. See a doctor; this one usually needs medication." }),
+        o("Don't know", 0.3, { tip: "Ask for a lipid panel, and ApoB if you can. It's a cheap test and the main number behind heart disease risk." })
+      ],
+      tip: "Saturated fat is the main dietary lever, and fiber helps. Recheck 8 to 12 weeks after changing your diet. If diet alone doesn't get you where you want, medication is a reasonable tool, not a failure.",
+      why: "LDL particles cause atherosclerosis; they aren't just a marker, and lifetime exposure is what counts. Gil Carvalho walks through the evidence on Nutrition Made Simple. Under 100 is the usual line, but lower keeps paying off: many preventive cardiologists aim under 70, and under 55 for people at higher risk. Saturated fat is the biggest dietary driver, which is why it shows up again in step two.",
+      src: ["nms"] },
+
+    { id: "apob", p: "X", w: 2.5, deep: true, k: "ApoB", good: "Low ApoB",
+      q: "If you've had ApoB measured, what was it?",
+      sub: "In mg/dL.",
+      opts: [
+        o("Under 60", 1), o("60 to 79", 0.85), o("80 to 99", 0.55), o("100 to 119", 0.25),
+        o("120 or higher", 0, { flag: "An ApoB of 120+ is high. Worth a conversation with a doctor about diet and medication." }),
+        o("Never had it measured", 0.3, { tip: "Ask for ApoB on your next blood draw. It's inexpensive, and it's the cleanest single number for heart disease risk." })
+      ],
+      tip: "Same levers as LDL: less saturated fat, more fiber, and medication if diet alone doesn't get you there. Retest after 8 to 12 weeks.",
+      why: "ApoB counts every particle that can lodge in an artery wall, so it's a more precise read than LDL cholesterol, especially if your triglycerides are high or you have metabolic issues. The optimizer crowd treats it as the main lipid number.",
+      src: ["nms"] },
+
+    { id: "lpa", p: "X", w: 1, deep: true, k: "Lp(a) tested", good: "Knows Lp(a)",
+      q: "Have you had Lp(a) measured?",
+      opts: [
+        o("Yes, and it's normal", 1),
+        o("Yes, and it's elevated", 0.8, { tip: "With high Lp(a), push the things you can control harder: ApoB, blood pressure, and fitness. Make sure your doctor knows the number." }),
+        o("No", 0.35)
+      ],
+      tip: "Get Lp(a) tested once. It's mostly genetic, so one test usually covers you for life.",
+      why: "Lp(a) is a mostly inherited heart risk that roughly one in five people carry at high levels, and a normal LDL won't reveal it. You can't diet it down, but knowing it changes how hard to push everything else.",
+      src: ["bb"] },
+
+    { id: "a1c", p: "X", w: 2, deep: true, k: "Blood sugar (A1c)", good: "Healthy A1c",
+      q: "What was your most recent HbA1c?",
+      opts: [
+        o("Under 5.4%", 1), o("5.4 to 5.6%", 0.8),
+        o("5.7 to 6.4% (prediabetes range)", 0.3, { tip: "Prediabetes is very reversible. Legumes, whole grains, a walk after meals, and losing waist inches all move A1c." }),
+        o("6.5% or higher", 0, { flag: "An A1c of 6.5%+ is in the diabetes range. See a doctor; diet and exercise are powerful here, and medication may help too." }),
+        o("Don't know", 0.3, { tip: "Ask for an A1c on your next blood draw. It shows your average blood sugar over about three months." })
+      ],
+      tip: "Fiber-rich plants, legumes especially, and a 10 to 15 minute walk after meals are the cheapest ways to bring A1c down.",
+      why: "A1c reflects your average blood sugar over roughly three months. Insulin resistance builds quietly for years before diabetes, so the optimizer move is to catch drift early, not wait for the diagnosis.",
+      src: ["bb"] },
+
+    { id: "cook", p: "X", w: 1, k: "Cooking method (AGEs)", good: "Low-AGE cooking",
+      q: "How is most of your food cooked?",
+      opts: [o("Mostly raw, steamed, boiled, or microwaved", 1), o("A mix", 0.6), o("Mostly grilled, fried, roasted, or charred", 0.2)],
+      tip: "Shift a few meals a week to steaming, simmering, or soups. Lentil soup is the Bean Boy answer to almost everything.",
+      why: "Dry, high-heat cooking (especially of meat) creates advanced glycation end products, or AGEs, which add to oxidative stress and inflammation. Wet, lower-heat methods keep them low. The evidence is thinner than for the items above, so this counts for less.",
+      src: ["bb", "hnta"] },
+
+    /* ---------------- Step 2: Eat diverse whole-food plants ---------------- */
+    { id: "legumes", p: "P", w: 3.5, k: "Legumes", good: "Bean Boy-level legumes",
+      q: "How many servings of legumes do you eat on a typical day?",
+      sub: "Beans, lentils, chickpeas, split peas, tofu, tempeh, edamame. Half a cup cooked is one serving.",
+      opts: [o("Rarely", 0), o("A few times a week", 0.35), o("About 1 a day", 0.65), o("2 a day", 0.85), o("3 or more a day", 1)],
+      tip: "Add one daily serving you don't have to think about: lentils in soup, chickpeas on a salad, black beans in a breakfast burrito.",
+      why: "Legumes topped both charts in the Fadnes life-expectancy model, which is half the reason I'm called Bean Boy. Greger's Daily Dozen calls for three servings a day.",
+      src: ["fadnes", "dd"] },
+
+    { id: "dozen", p: "P", w: 4, k: "Plant variety", good: "Eats the rainbow", type: "multi",
+      q: "Which of these do you eat on a typical day?",
+      sub: "Check everything that's a regular, near-daily habit.",
+      items: [
+        { v: "berries", t: "Berries, fresh or frozen", wt: 1.2, add: "a handful of frozen berries on oats or in a smoothie" },
+        { v: "greens", t: "Leafy greens", wt: 1.2, add: "a fistful of spinach or kale wilted into whatever you're cooking" },
+        { v: "cruc", t: "Cruciferous veg: broccoli, cabbage, cauliflower, Brussels sprouts", wt: 1, add: "a side of broccoli, cabbage, or Brussels sprouts" },
+        { v: "veg", t: "Other colorful veg: carrots, peppers, tomatoes, sweet potato", wt: 1, add: "carrots, peppers, or tomatoes in a second meal" },
+        { v: "nuts", t: "Nuts or seeds", wt: 1, add: "a small handful of nuts or seeds" },
+        { v: "fruit", t: "Other whole fruit", wt: 0.8, add: "an apple or orange as the default snack" },
+        { v: "herbs", t: "Herbs and spices beyond salt and pepper", wt: 0.8, add: "turmeric, cumin, garlic, ginger, or fresh herbs in your main meal" },
+        { v: "flax", t: "Ground flax or chia", wt: 0.6, add: "a tablespoon of ground flax stirred into breakfast" },
+        { v: "mush", t: "Mushrooms", wt: 0.4, add: "mushrooms in a stir fry or pasta sauce" },
+        { v: "none", t: "None of these, honestly", none: true }
+      ],
+      score: function (sel) {
+        var it = this.items, sum = 0, missing = [];
+        it.forEach(function (x) {
+          if (x.none) return;
+          if (sel.indexOf(x.v) >= 0) sum += x.wt; else missing.push(x);
+        });
+        var s = Math.min(1, sum / 7);
+        var tip = missing.length
+          ? "Add " + missing.slice(0, 2).map(function (m) { return m.add; }).join(", and ") + ". Diversity is the point: different colors bring different polyphenols and carotenoids."
+          : "";
+        return { s: s, tip: tip };
+      },
+      why: "My \"eat the rainbow\" rule, turned into a checklist borrowed from Greger's Daily Dozen. Greens, berries, and nuts also make his Anti-Aging Eight in How Not to Age. Different colors bring different polyphenols and carotenoids, so variety matters as much as volume.",
+      src: ["dd", "hnta"] },
+
+    { id: "grains", p: "P", w: 2, k: "Whole grains", good: "Whole grains",
+      q: "When you eat grains, what kind are they?",
+      opts: [
+        o("Mostly whole: oats, brown rice, barley, quinoa, 100% whole wheat", 1),
+        o("About half whole, half refined", 0.5),
+        o("Mostly refined: white bread, white rice, regular pasta", 0.15),
+        o("I barely eat grains", 0.4, { tip: "Whole grains are among the best-supported foods for longevity. Oats or barley are an easy place to start." })
+      ],
+      tip: "Swap the defaults: oats for cereal, brown rice or barley for white rice, whole wheat for white bread.",
+      why: "Whole grains sit right behind legumes in the Fadnes model, and they're a major source of fiber. Greger's Daily Dozen calls for three servings a day.",
+      src: ["fadnes", "dd"] },
+
+    { id: "plate", p: "P", w: 3, k: "Plant-built meals", good: "Plant-built meals",
+      q: "How many of your meals are built mostly from plants?",
+      sub: "Plants make up most of the plate, by volume.",
+      opts: [o("Nearly all of them", 1), o("Most", 0.7), o("About half", 0.4), o("Few", 0.1)],
+      tip: "Flip the ratio at one meal a day: vegetables and beans as the base, everything else as the side.",
+      why: "This is the fiber question in disguise. Fiber blunts blood sugar spikes, speeds gut transit, feeds your gut bacteria, and shows benefits across hundreds of trials, and it only comes from plants. Greger's trick is to picture a big bowl of vegetables with some pasta and lentils mixed in, rather than pasta with a few vegetables on top.",
+      src: ["dd", "bb"] },
+
+    { id: "satfat", p: "P", w: 2.5, k: "Saturated fat", good: "Low saturated fat",
+      q: "How often do you eat butter, cheese, cream, coconut oil, fatty meat, or pastries?",
+      opts: [o("Rarely", 1), o("A few times a week", 0.6), o("Daily", 0.25), o("Several times a day", 0)],
+      tip: "Cook with olive oil instead of butter, and treat cheese as a garnish, not a food group.",
+      why: "Saturated fat is the biggest dietary driver of LDL. Gil Carvalho's two rules from Nutrition Made Simple: dose matters, and so does what replaces it. Swapping it for unsaturated fats (nuts, seeds, olive oil) or for whole-food carbs is what helps; swapping it for sugar doesn't.",
+      src: ["nms", "hnta"] },
+
+    { id: "protsrc", p: "P", w: 2, k: "Protein source", good: "Plant-forward protein",
+      q: "Where does most of your protein come from?",
+      opts: [
+        o("Mostly legumes, soy, nuts, and whole grains", 1),
+        o("A mix of plants and fish or poultry", 0.75),
+        o("Mostly poultry, eggs, or dairy", 0.45),
+        o("Mostly red or processed meat", 0.1)
+      ],
+      tip: "Make legumes or soy the default protein at one more meal a day.",
+      why: "The goal is protein that isn't packaged with saturated fat. In a large US cohort, high protein intake in midlife was tied to higher mortality, but that link weakened or disappeared when the protein came from plants.",
+      src: ["levine", "hnta"] },
+
+    { id: "protamt", p: "P", w: 1.5, k: "Protein at meals", good: "Protein at most meals",
+      q: "How often does a meal include a real protein source?",
+      sub: "Beans, lentils, tofu, tempeh, edamame, seitan, fish, eggs, Greek yogurt.",
+      opts: [o("Every meal", 1), o("Most meals", 0.75), o("Once a day", 0.4), o("Rarely", 0.15)],
+      tip: function (a) {
+        return a.age === 2
+          ? "Over 60, aim for at least 1.2 g of protein per kg per day, spread across meals, to hold onto muscle. Legumes and soy count."
+          : "Put a legume or soy serving at each meal. If you lift, about 1.2 to 1.6 g per kg per day is the common target, and plants count.";
+      },
+      why: "This is where my sources disagree. Greger's Anti-Aging Eight includes protein restriction, to keep growth signals like IGF-1 in check. Brad Stanfield counts protein powder among supplements worth considering for aging, and the muscle research favors more protein after 60. I aim for about 1.5 g/kg because I strength train, mostly from legumes. Getting it from plants is how you split the difference.",
+      src: ["hnta", "stan", "levine"] },
+
+    { id: "fiber", p: "P", w: 2, deep: true, k: "Fiber (grams)", good: "High fiber",
+      q: "If you've tracked it, roughly how many grams of fiber do you eat a day?",
+      opts: [
+        o("50 or more", 1), o("35 to 49", 0.85), o("25 to 34", 0.6), o("Under 25", 0.25),
+        o("I don't track it", null)
+      ],
+      tip: "Track a few typical days in any food app. Legumes are the fastest way up: one cup of lentils is about 15 g.",
+      why: "The average American gets about 15 g a day. In a WHO-commissioned Lancet meta-analysis of more than 180 observational studies and dozens of trials, people eating 25 to 29 g had lower rates of death, heart disease, stroke, type 2 diabetes, and colorectal cancer, and the benefits kept rising at higher intakes. Whole-food plant eaters often land at 40 to 60 g.",
+      src: ["reynolds", "dd"] },
+
+    { id: "protgkg", p: "P", w: 1, deep: true, k: "Protein per kg", good: "Dialed-in protein",
+      q: "If you track it, roughly how much protein do you eat per kg of body weight?",
+      sub: "Divide daily grams by your weight in kg (pounds divided by 2.2).",
+      opts: [
+        o("Under 0.8 g/kg", 0.3),
+        o("0.8 to 1.1 g/kg", function (a) { return (a.age === 2 || a.strength >= 2) ? 0.6 : 0.9; }),
+        o("1.2 to 1.6 g/kg", 1),
+        o("Over 1.6 g/kg", 0.85),
+        o("I don't track it", null)
+      ],
+      tip: function (a) {
+        return (a.age === 2 || a.strength >= 2)
+          ? "Over 60 or lifting regularly, 1.2 to 1.6 g/kg is the evidence-backed range for keeping and building muscle. Legumes, soy, and seitan get you there without the saturated fat."
+          : "Under 0.8 g/kg is below the basic requirement. Add a legume or soy serving at each meal.";
+      },
+      why: "This is where my sources disagree. Greger leans toward modest protein in midlife to keep growth signaling like IGF-1 down; the muscle research favors 1.2 to 1.6 g/kg for people who lift or are over 60. The scoring follows that: 0.8 to 1.1 is fine for a sedentary 35-year-old and light for a 65-year-old lifter. Above 1.6 adds little for muscle.",
+      src: ["hnta", "levine", "stan"] },
+
+    { id: "supps", p: "P", w: 1.25, k: "Supplement basics", good: "Smart supplement basics", type: "multi",
+      q: "Which of these do you take regularly?",
+      items: [
+        { v: "b12", t: "Vitamin B12" },
+        { v: "d3", t: "Vitamin D3" },
+        { v: "o3", t: "Omega-3 (algae or fish oil)" },
+        { v: "cre", t: "Creatine" },
+        { v: "none", t: "None of these", none: true }
+      ],
+      score: function (sel, a) {
+        var has = function (v) { return sel.indexOf(v) >= 0; };
+        var need = plantHeavy(a);
+        var others = (has("d3") ? 1 : 0) + (has("o3") ? 1 : 0) + (has("cre") ? 1 : 0);
+        if (need && !has("b12")) {
+          return { s: 0, flag: "You eat mostly plants but don't take B12. On a plant-heavy diet it's the one supplement that isn't optional. Start a B12 supplement or B12-fortified foods.",
+                   tip: "Start B12 now. It's cheap, and deficiency on a plant-heavy diet is a real risk." };
+        }
+        var s = need ? 0.4 + 0.2 * others : 0.4 + 0.2 * Math.min(3, others + (has("b12") ? 1 : 0));
+        var missing = [];
+        if (!has("b12")) missing.push("B12");
+        if (!has("d3")) missing.push("D3 at a modest dose");
+        if (!has("o3")) missing.push("about 1 g of omega-3");
+        if (!has("cre")) missing.push("5 g of creatine");
+        return { s: Math.min(1, s), tip: missing.length ? "Consider " + missing.join(", ") + ". Run it by your doctor, and favor modest doses over megadoses." : "" };
+      },
+      why: "My daily list is B12, creatine, omega-3, and D3. B12 is non-negotiable if you eat mostly plants. Brad Stanfield argues for modest doses: about 1 g of omega-3, because megadoses raised atrial fibrillation risk in trials, and 1,000 IU of vitamin D, because very high doses look worse for bones and falls. Creatine, usually 5 g, is one of the best-studied supplements there is. Food first, though; this counts for little.",
+      src: ["stan", "dd", "bb"] },
+
+    { id: "nature", p: "P", w: 1, k: "Time in nature", good: "Regular time in nature",
+      q: "How often do you spend real time outside in green space?",
+      sub: "Parks, trails, a long walk under trees. Not the parking lot.",
+      opts: [o("Most days", 1), o("Weekly", 0.7), o("Monthly", 0.35), o("Rarely", 0)],
+      tip: "Move one walk or workout a week outdoors, somewhere green.",
+      why: "I file nature under Plants: time in green space is linked to better mood and health outcomes. It also stacks nicely with steps.",
+      src: ["bb"] },
+
+    /* ---------------- Step 3: Move frequently ---------------- */
+    { id: "steps", p: "E", w: 3, k: "Daily steps", good: "Plenty of steps",
+      q: "Roughly how many steps do you get on a typical day?",
+      opts: [
+        o("Under 4,000", 0), o("4,000 to 6,000", 0.35, { s60: 0.45 }), o("6,000 to 8,000", 0.65, { s60: 0.85 }),
+        o("8,000 to 10,000", 0.85, { s60: 1 }), o("10,000 or more", 1)
+      ],
+      tip: "Add a 15-minute walk after one meal a day. That's roughly 1,500 to 2,000 steps, and it blunts the blood sugar spike too.",
+      why: "In a meta-analysis of 15 cohorts, more daily steps meant lower mortality up to a plateau that depends on age: roughly 8,000 to 10,000 for adults under 60, and 6,000 to 8,000 for those 60 and up. Frequent movement is the base everything else sits on.",
+      src: ["paluch", "bb"] },
+
+    { id: "cardio", p: "E", w: 3, k: "Hard cardio", good: "Regular hard cardio",
+      q: "How much hard cardio do you do in a typical week?",
+      sub: "Hard means you can only get a few words out: running, cycling, rowing, intervals, a competitive pickup game.",
+      opts: [o("None", 0), o("Under 45 minutes", 0.3), o("45 to 90 minutes", 0.6), o("90 to 150 minutes", 0.8), o("150 to 300 minutes", 0.95), o("Over 300 minutes", 1)],
+      tip: "Add one session a week of something you actually enjoy, then a second. I aim for 3+ sessions of 20+ minutes; 60 to 90 minutes is the dream.",
+      why: "Cardio fitness (VO2 max) is one of the strongest predictors of how long you live. In a Cleveland Clinic study of 122,000 people, low fitness carried mortality risk on par with or worse than smoking or diabetes, and there was no upper limit to the benefit.",
+      src: ["mands", "bb"] },
+
+    { id: "strength", p: "E", w: 3, k: "Strength training", good: "Consistent strength training",
+      q: "How many days a week do you strength train?",
+      opts: [o("Zero", 0), o("One", 0.5), o("Two", 0.85), o("Three or more", 1)],
+      tip: "Start with two full-body sessions a week: a squat or leg press, a push, a pull, and a carry. Thirty minutes is plenty.",
+      why: "Muscle is the currency of aging well: metabolism, balance, bone density, confidence, and fewer falls and injuries. Full body twice a week is my minimum; three or four is great.",
+      src: ["bb"] },
+
+    { id: "overload", p: "E", w: 1, k: "Progressive overload", good: "Progressive overload",
+      showIf: function (a) { return typeof a.strength === "number" && a.strength > 0; },
+      q: "When you lift, do you track it and slowly add weight or reps?",
+      opts: [o("Yes, I log it and progress", 1), o("Loosely", 0.6), o("No, same routine for a while", 0.25)],
+      tip: "Write your lifts down and beat one number each session, even by a single rep.",
+      why: "Progressive overload is what keeps strength training working: a little more weight or one more rep than last time. Go slow, though. Getting hurt is the real setback.",
+      src: ["bb"] },
+
+    { id: "stairs", p: "E", w: 2, k: "Fitness check (stairs)", good: "Solid fitness base",
+      q: "Could you walk up four flights of stairs at a brisk pace without stopping?",
+      opts: [o("Easily", 1), o("Yes, but I'd be breathing hard", 0.65), o("I'd need to stop partway", 0.2), o("No", 0)],
+      tip: "Build your aerobic base with brisk walks or easy cardio most days plus one harder session, and retest the stairs in a month.",
+      why: "A rough stand-in for VO2 max, the fitness number I watch most. If four brisk flights wipe you out, your aerobic base is where the easy gains are.",
+      src: ["mands", "bb"] },
+
+    { id: "vo2", p: "E", w: 2.5, deep: true, k: "VO2 max", good: "High VO2 max",
+      q: "Where does your VO2 max fall for your age and sex?",
+      sub: "From a lab test or a decent wearable estimate. Most watches show a percentile or a fitness-age comparison.",
+      opts: [
+        o("Elite: top 2.5%", 1), o("Top 25%", 0.85), o("Above average", 0.65), o("Below average", 0.35), o("Bottom 25%", 0.1),
+        o("I don't know it", 0.4, { tip: "Get a VO2 max number: a lab test, or the estimate on a GPS watch after a few outdoor runs. It's the fitness metric most tied to lifespan." })
+      ],
+      tip: "Build the base with 2 to 3 hours a week of easy zone 2, then add one weekly interval session (for example, 4 x 4 minutes hard). Retest in 8 to 12 weeks.",
+      why: "In the Cleveland Clinic study of 122,000 people, each step up in fitness lowered mortality, and elite performers did better even than those in the top 25%. There was no point where more fitness stopped helping. This is the number I watch most.",
+      src: ["mands", "bb"] },
+
+    { id: "cardiomix", p: "E", w: 1, deep: true, k: "Cardio structure", good: "Structured cardio",
+      q: "How is your cardio structured?",
+      opts: [
+        o("Mostly easy zone 2 base, plus 1 to 2 hard interval sessions a week", 1),
+        o("Mostly easy, no intervals", 0.7),
+        o("Mostly hard, little easy base", 0.65),
+        o("No real structure", 0.4)
+      ],
+      tip: "Use the common split: about 80% easy (you can hold a conversation) and about 20% hard intervals. Easy work builds the engine, and intervals raise the ceiling.",
+      why: "Endurance athletes train roughly 80% easy and 20% hard for a reason: easy volume builds aerobic capacity without beating you up, and intervals push VO2 max up. It's a small item, but it separates training from just exercising.",
+      src: ["bb"] },
+
+    { id: "rhr", p: "E", w: 1, deep: true, k: "Resting heart rate", good: "Low resting heart rate",
+      q: "What's your typical resting heart rate?",
+      opts: [o("Under 55", 1), o("55 to 64", 0.8), o("65 to 74", 0.5), o("75 or higher", 0.2), o("I don't know it", null)],
+      tip: "Resting heart rate drops as aerobic fitness improves. More zone 2, better sleep, and less alcohol all show up here within weeks.",
+      why: "A lower resting heart rate generally reflects better aerobic fitness, and higher resting rates are linked to higher mortality in large cohorts. It's a free daily readout of how training, sleep, stress, and alcohol are landing.",
+      src: ["bb"] },
+
+    { id: "sitting", p: "E", w: 1, k: "Breaking up sitting", good: "Moves all day",
+      q: "On a typical day, how often do you break up long stretches of sitting?",
+      opts: [o("I'm on my feet most of the day", 1), o("At least every 30 to 60 minutes", 1), o("Every couple of hours", 0.6), o("I can go half a day without getting up", 0.2)],
+      tip: "Set a recurring nudge: every hour, stand up and walk for two to five minutes.",
+      why: "Frequent movement may matter more than any single workout. Short walking breaks through the day help blood sugar and add up to steps.",
+      src: ["bb"] },
+
+    { id: "mobility", p: "E", w: 0.75, k: "Mobility", good: "Daily mobility",
+      q: "How often do you stretch or do mobility work?",
+      opts: [o("Daily", 1), o("3 to 6 days a week", 0.8), o("1 to 2 days a week", 0.5), o("A few times a month", 0.25), o("Basically never", 0)],
+      tip: "Pair five minutes of stretching with something you already do daily, like waiting for the coffee.",
+      why: "Lower stakes than everything above, but it keeps you able to do the rest. I aim for a few minutes a day.",
+      src: ["bb"] },
+
+    /* ---------------- Step 4: Sleep well ---------------- */
+    { id: "sleepdur", p: "S", w: 3, k: "Sleep hours", good: "7 to 9 hours of sleep",
+      q: "How many hours do you actually sleep on a typical night?",
+      opts: [
+        o("Under 6", 0), o("6 to 7", 0.5), o("7 to 8", 0.9), o("8 to 9", 1),
+        o("More than 9", 0.6, { tip: "Regularly needing 9+ hours can point to poor sleep quality or another issue. Worth raising with a doctor if you still wake up tired." })
+      ],
+      tip: "Move bedtime 15 minutes earlier each week until you're at 7+ hours. Protect the wake time; adjust the bedtime.",
+      why: "Both short and long sleep are linked to worse outcomes; the sweet spot is roughly 7 to 9 hours. Inside that range, aim for whatever leaves you most rested.",
+      src: ["windred", "bb"] },
+
+    { id: "regular", p: "S", w: 3.5, k: "Sleep consistency", good: "Consistent sleep schedule",
+      q: "How much do your bedtime and wake time shift across the week, weekends included?",
+      opts: [o("Under 30 minutes", 1), o("30 to 60 minutes", 0.75), o("1 to 2 hours", 0.4), o("More than 2 hours", 0.1)],
+      tip: "Pick a wake time and keep it seven days a week, weekends included. Bedtime will follow.",
+      why: "Consistency beats optimization. In a UK Biobank study of 60,000+ people wearing activity trackers, sleep regularity predicted mortality better than sleep duration did. That's why this outweighs hours here.",
+      src: ["windred", "bb"] },
+
+    { id: "rested", p: "S", w: 2, k: "Waking rested", good: "Wakes up rested",
+      q: "How often do you wake up feeling rested?",
+      opts: [o("Almost always", 1), o("Most mornings", 0.7), o("Some mornings", 0.35), o("Rarely", 0)],
+      tip: "Nail the basics first: a cool, dark room, no caffeine after noon, no alcohol before bed. If you're still tired, talk to a doctor.",
+      why: "The best sleep target is the one that leaves you restored. Waking up tired despite enough time in bed usually points to a quality problem.",
+      src: ["bb"] },
+
+    { id: "apnea", p: "S", w: 1.5, k: "Apnea screen", good: "No apnea red flags",
+      q: "Do you snore loudly, or has anyone noticed you stop breathing or gasp in your sleep?",
+      opts: [
+        o("No", 1),
+        o("Not sure, I sleep alone", 0.75),
+        o("Yes", 0.2, { flag: "Loud snoring or gasping can mean sleep apnea. Ask your doctor about a sleep study; home tests are easy now, and it's very treatable." })
+      ],
+      tip: "Ask your doctor about a sleep study. Home tests are easy now.",
+      why: "Sleep apnea is common, often missed, and treatable. Left alone it raises blood pressure and wrecks sleep quality, which undercuts everything else on this list.",
+      src: ["bb"] },
+
+    { id: "latestim", p: "S", w: 1, k: "Late caffeine or alcohol", good: "Clean sleep habits",
+      q: "How often do you have caffeine after noon, or alcohol within three hours of bed?",
+      opts: [o("Rarely or never", 1), o("Sometimes", 0.6, { follow: "latestimfreq" }), o("Most days", 0.2)],
+      tip: "Make noon your caffeine cutoff for two weeks and see how you sleep.",
+      why: "Caffeine lingers for hours, and alcohol fragments the second half of the night. Both quietly lower sleep quality even if you fall asleep fine.",
+      src: ["bb"] },
+
+    /* ---------------- Love ---------------- */
+    { id: "latestimfreq", parent: "latestim", on: 1, p: "S", w: 1, k: "Late caffeine or alcohol", good: "Clean sleep habits",
+      q: "Roughly how many days a week do you have late caffeine or alcohol?",
+      opts: [o("Once a week or less", 0.85), o("2 to 3 days", 0.6), o("4 to 5 days", 0.35)],
+      tip: "Make noon your caffeine cutoff for two weeks and see how you sleep.",
+      why: "The dose matters: a late espresso once a week is a different habit from one most afternoons.",
+      src: ["bb"] },
+
+    { id: "sleepenv", p: "S", w: 1, deep: true, k: "Sleep environment", good: "Dialed sleep environment", type: "multi",
+      q: "Which of these are true of your sleep setup?",
+      items: [
+        { v: "dark", t: "Dark: blackout curtains or a sleep mask" },
+        { v: "cool", t: "Cool: roughly 65 to 68°F (18 to 20°C)" },
+        { v: "quiet", t: "Quiet, or earplugs or white noise" },
+        { v: "phone", t: "Phone stays out of bed" },
+        { v: "light", t: "Bright light, ideally outdoors, within an hour of waking" },
+        { v: "none", t: "None of these", none: true }
+      ],
+      score: function (sel) {
+        var it = this.items.filter(function (x) { return !x.none; });
+        var miss = it.filter(function (x) { return sel.indexOf(x.v) < 0; });
+        return { s: (it.length - miss.length) / it.length,
+                 tip: miss.length ? "Close the gaps: " + miss.map(function (m) { return m.t.split(":")[0].toLowerCase(); }).join(", ") + ". These are cheap and compound with a steady schedule." : "" };
+      },
+      why: "Once your schedule is consistent, the environment does the rest. Morning light anchors your body clock; a dark, cool, quiet room protects deep sleep.",
+      src: ["bb"] },
+
+    { id: "contact", p: "L", w: 3, k: "Time with people", good: "Strong connection",
+      q: "How often do you have real, meaningful time with family or close friends?",
+      sub: "In person or a real conversation, not just texts.",
+      opts: [o("Most days", 1), o("Weekly", 0.75), o("A few times a month", 0.4), o("Monthly or less", 0.1)],
+      tip: "Put one recurring thing on the calendar: a standing call, a weekly dinner, a regular game night. Recurring beats spontaneous.",
+      why: "Across 148 studies and 300,000+ people, stronger social relationships came with roughly 50% better odds of survival, an effect on the scale of quitting smoking. This is why Love is in the framework at all.",
+      src: ["holt", "bb"] },
+
+    { id: "close", p: "L", w: 2.5, k: "People in your corner", good: "People in your corner",
+      q: "How many people could you call at 2 a.m. in a real crisis?",
+      opts: [o("3 or more", 1), o("1 or 2", 0.65), o("Not really anyone", 0)],
+      tip: "Invest in one relationship on purpose this month: reach out first, make a plan, follow through.",
+      why: "Depth matters as much as frequency. A few people who would show up for you is one of the most protective things you can have.",
+      src: ["holt"] },
+
+    { id: "lonely", p: "L", w: 2, k: "Loneliness", good: "Rarely lonely",
+      q: "How often do you feel lonely or left out?",
+      opts: [o("Rarely", 1), o("Sometimes", 0.6, { follow: "lonelyfreq" }), o("Often", 0.15)],
+      tip: "Join something that meets on a schedule: a rec league, a class, a volunteer shift. Repeated contact is how friendships form.",
+      why: "Feeling lonely is different from being alone, and it's tied to worse health on its own. It's also common and very fixable.",
+      src: ["holt"] },
+
+    { id: "lonelyfreq", parent: "lonely", on: 1, p: "L", w: 2, k: "Loneliness", good: "Rarely lonely",
+      q: "About how often do you feel lonely?",
+      opts: [o("A few times a month", 0.75), o("About once a week", 0.5), o("Several days a week", 0.3)],
+      tip: "Join something that meets on a schedule: a rec league, a class, a volunteer shift. Repeated contact is how friendships form.",
+      why: "Everyone feels lonely now and then. It starts to matter for health when it's frequent and persistent.",
+      src: ["holt"] },
+
+    { id: "purpose", p: "L", w: 1.5, k: "Passion project", good: "Has a passion project",
+      q: "Do you have a passion project or something that gives you purpose outside of obligations?",
+      opts: [o("Yes, and I spend time on it regularly", 1), o("Yes, but it gets squeezed out", 0.6), o("Thinking about one", 0.3), o("Not right now", 0)],
+      tip: "Block one recurring hour a week for the thing you'd do for free.",
+      why: "In my framework, Love includes loving what you do with your time. A project you care about is good for you in ways a to-do list isn't.",
+      src: ["bb"] },
+
+    { id: "give", p: "L", w: 1.5, k: "Giving", good: "Generous habits",
+      q: "How often do you give generously: time, money, or help?",
+      opts: [o("Weekly or more", 1), o("About monthly", 0.7), o("A few times a year", 0.35), o("Rarely", 0)],
+      tip: "Pick one cause and automate a donation, or sign up for one recurring volunteer shift.",
+      why: "Giving is good for the people you help and, as it turns out, for you. Generosity and volunteering are linked to better wellbeing.",
+      src: ["bb"] },
+
+    /* ---------------- Engage your brain ---------------- */
+    { id: "read", p: "G", w: 2, k: "Reading", good: "Daily reader",
+      q: "How often do you read books?",
+      opts: [o("Daily", 1), o("A few times a week", 0.7), o("A few times a month", 0.35), o("Rarely", 0)],
+      tip: "Ten pages a day beats an ambitious plan you abandon. Keep the book where your phone usually sits.",
+      why: "Reading is a cheap, durable way to keep your brain working and learning.",
+      src: ["bb"] },
+
+    { id: "learn", p: "G", w: 2.5, k: "Learning a hard skill", good: "Always learning",
+      q: "Are you learning a skill that keeps getting harder?",
+      sub: "A language, an instrument, a sport, a technical skill.",
+      opts: [o("Yes, and I deliberately push the difficulty", 1), o("Yes, on and off", 0.65), o("Casually", 0.35), o("Not right now", 0)],
+      tip: "Pick something slightly too hard and schedule it like a workout: two or three short sessions a week.",
+      why: "Progressive overload, but for the mind. Anything that stays slightly too hard keeps you building instead of coasting.",
+      src: ["bb"] },
+
+    { id: "meditate", p: "G", w: 1.5, k: "Meditation", good: "Regular meditation",
+      q: "How often do you meditate or deliberately unwind?",
+      opts: [o("Daily", 1), o("3 to 6 days a week", 0.75), o("1 to 2 days a week", 0.45), o("A few times a month", 0.2), o("Never", 0)],
+      tip: "Start with five minutes right after you wake up. An app or a simple breath count both work.",
+      why: "Meditation helps with stress, focus, and sleep. Five minutes counts.",
+      src: ["bb"] }
+  ];
+
+  var BY_ID = {}; Q.forEach(function (q) { BY_ID[q.id] = q; });
+
+  /* ------------------------------------------------------------------
+     State
+     ------------------------------------------------------------------ */
+  var answers = {}, curId = null, multiSel = [];
+  var $ = function (id) { return document.getElementById(id); };
+  var LS_KEY = "bbb.v2.last";
+
+  function isDeep() { return answers.mode === 1; }
+  function visible(q) {
+    if (q.deep && !isDeep()) return false;
+    if (q.parent && answers[q.parent] !== q.on) return false;
+    return !q.showIf || q.showIf(answers);
+  }
+  function flow() { return Q.filter(visible); }
+  function show(which) { ["intro", "quiz", "result"].forEach(function (s) { $(s).hidden = (s !== which); }); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]; }); }
+
+  function srcHtml(keys) {
+    return "Sources: " + keys.map(function (k) {
+      var s = SRC[k]; if (!s) return "";
+      var ext = s.u.indexOf("http") === 0;
+      return '<a href="' + s.u + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + esc(s.t) + "</a>";
+    }).join(" · ");
+  }
+
+  /* ------------------------------------------------------------------
+     Rendering a question
+     ------------------------------------------------------------------ */
+  function render() {
+    var f = flow(), i = f.findIndex(function (q) { return q.id === curId; });
+    if (i < 0) { i = 0; curId = f[0].id; }
+    var q = f[i];
+    var pl = q.p ? PILLARS[q.p] : null;
+
+    $("pLetter").textContent = pl ? pl.letter : "·";
+    $("pName").textContent = pl ? pl.name : "Getting started";
+    $("pStep").textContent = pl ? (pl.step ? "Step " + pl.step + " of 4" : "Beyond the four steps") : "";
     $("qText").textContent = q.q;
-    $("pCount").textContent = "Question " + (idx + 1) + " of " + QUESTIONS.length;
-    var pct = Math.round((idx / QUESTIONS.length) * 100);
+    if (q.sub) { $("qSub").textContent = q.sub; $("qSub").hidden = false; } else { $("qSub").hidden = true; }
+    $("pCount").textContent = "Question " + (i + 1) + " of " + f.length;
+    var pct = Math.round((i / f.length) * 100);
     $("pFill").style.width = pct + "%";
     $("pPct").textContent = pct + "%";
-    $("backBtn").style.visibility = idx === 0 ? "hidden" : "visible";
+    $("backBtn").style.visibility = i === 0 ? "hidden" : "visible";
+    $("skipBtn").hidden = !q.p;
+
+    if (q.why) {
+      $("why").hidden = false; $("why").open = false;
+      $("whyText").textContent = q.why;
+      $("whySrc").innerHTML = q.src ? srcHtml(q.src) : "";
+    } else { $("why").hidden = true; }
 
     var wrap = $("opts");
     wrap.innerHTML = "";
-    q.opts.forEach(function(o){
-      var b = document.createElement("button");
-      b.className = "opt";
-      b.type = "button";
-      b.innerHTML = '<span class="dot"></span><span>' + o[0] + '</span>';
-      b.addEventListener("click", function(){
-        answers[idx] = o[1];
-        if (idx < QUESTIONS.length - 1) { idx++; render(); }
-        else { finish(); }
+    var prev = answers[q.id];
+
+    if (q.type === "multi") {
+      multiSel = Array.isArray(prev) ? prev.slice() : [];
+      $("multiRow").hidden = false;
+      q.items.forEach(function (it) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt box";
+        b.setAttribute("aria-pressed", multiSel.indexOf(it.v) >= 0 ? "true" : "false");
+        if (multiSel.indexOf(it.v) >= 0) b.classList.add("sel");
+        b.innerHTML = '<span class="dot"></span><span>' + esc(it.t) + "</span>";
+        b.addEventListener("click", function () {
+          var on = multiSel.indexOf(it.v) >= 0;
+          if (it.none) { multiSel = on ? [] : ["none"]; }
+          else {
+            multiSel = multiSel.filter(function (v) { return v !== "none"; });
+            if (on) multiSel = multiSel.filter(function (v) { return v !== it.v; }); else multiSel.push(it.v);
+          }
+          Array.prototype.forEach.call(wrap.children, function (el, j) {
+            var v = q.items[j].v, sel = multiSel.indexOf(v) >= 0;
+            el.classList.toggle("sel", sel); el.setAttribute("aria-pressed", sel ? "true" : "false");
+          });
+        });
+        wrap.appendChild(b);
       });
-      wrap.appendChild(b);
-    });
+    } else {
+      $("multiRow").hidden = true;
+      q.opts.forEach(function (op, j) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt" + (prev === j ? " sel" : "");
+        b.innerHTML = '<span class="dot"></span><span>' + esc(op.t) + "</span>" + (j < 9 ? '<span class="key">' + (j + 1) + "</span>" : "");
+        b.addEventListener("click", function () { choose(j); });
+        wrap.appendChild(b);
+      });
+    }
   }
 
-  function finish(){
-    var tot = {}, max = {};
-    QUESTIONS.forEach(function(q, i){
-      var b = bucket(q);
-      tot[b] = (tot[b] || 0) + (answers[i] || 0);
-      max[b] = (max[b] || 0) + 3;
-    });
+  function choose(val) {
+    answers[curId] = val;
+    advance();
+  }
 
-    var sum = 0, maxSum = 0;
-    Object.keys(max).forEach(function(k){ sum += tot[k]; maxSum += max[k]; });
-    var score = Math.round((sum / maxSum) * 100);
+  function advance() {
+    var f = flow(), i = f.findIndex(function (q) { return q.id === curId; });
+    if (i < f.length - 1) { curId = f[i + 1].id; render(); window.scrollTo({ top: 0 }); }
+    else finish();
+  }
 
-    // Weakest pillar. Ties break toward the order of operations:
-    // stop detractors first, then plants, movement, sleep, and so on.
-    var PRIORITY = ["X","P","E","S","G","L"];
-    var weakest = null, weakestPct = 2;
-    PRIORITY.forEach(function(k){
-      if (!max[k]) return;
-      var pc = tot[k] / max[k];
-      if (pc < weakestPct) { weakestPct = pc; weakest = k; }
-    });
-    var perfect = (weakestPct >= 1);
-
-    var rank, sub;
-    if (score >= 88)      { rank = "Full Bean";        sub = "You are operating at Bean Boy parity. Genuinely impressive — now just keep it boring and repeatable."; }
-    else if (score >= 72) { rank = "Well Seasoned";    sub = "Strong habits with a soft spot or two. Tighten the weakest pillar and you're in rare territory."; }
-    else if (score >= 55) { rank = "Simmering";        sub = "A solid base and clear room to grow. One pillar is doing most of the dragging."; }
-    else if (score >= 35) { rank = "Soaking Overnight"; sub = "The foundation is there but it needs time. Start with subtraction, not optimization."; }
-    else                  { rank = "Raw Bean";         sub = "Plenty of upside — which is good news. Pick step one and ignore everything else for now."; }
-
-    $("scoreNum").innerHTML = score + '<span class="score-of"> / 100</span>';
-    $("rankTitle").textContent = rank;
-    $("rankSub").textContent = sub;
-    $("ringPct").textContent = score;
-    $("ring").style.strokeDashoffset = String(195 - (195 * score / 100));
-
-    var order = ["S","L","E","G","P","X"];
-    var bars = $("bars");
-    bars.innerHTML = "";
-    order.forEach(function(k){
-      if (!max[k]) return;
-      var pc = Math.round((tot[k] / max[k]) * 100);
-      var row = document.createElement("div");
-      row.className = "bar-row";
-      row.innerHTML =
-        '<span class="bar-label">' + PILLARS[k].name + '</span>' +
-        '<span class="bar-track"><span class="bar-fill' + (k === weakest ? ' weak' : '') + '"></span></span>' +
-        '<span class="bar-val">' + pc + '%</span>';
-      bars.appendChild(row);
-      setTimeout(function(){ row.querySelector(".bar-fill").style.width = pc + "%"; }, 60);
-    });
-
-    if (perfect) {
-      $("focusTitle").textContent = "Nothing to fix — just keep it";
-      $("focusText").textContent = "Every pillar is maxed out. The hard part now is staying boring: protect the habits you already have and don't let a busy season quietly erase them.";
+  /* ------------------------------------------------------------------
+     Scoring
+     ------------------------------------------------------------------ */
+  function evalQ(q, a) {
+    if (a == null || a === "skip") return null;
+    var r;
+    if (q.type === "multi") {
+      r = q.score.call(q, a, answers);
     } else {
-      $("focusTitle").textContent = "Start here: " + PILLARS[weakest].name;
-      $("focusText").textContent = PILLARS[weakest].fix;
+      var op = q.opts[a];
+      // A vague answer with a follow-up defers its score to the follow-up, if answered.
+      if (op.follow) { var fa = answers[op.follow]; if (fa != null && fa !== "skip") return null; }
+      var s = (answers.age === 2 && op.s60 != null) ? op.s60 : op.s;
+      if (typeof s === "function") s = s(answers);
+      if (s == null) return null;   // "I don't track it" style answers drop out
+      var tip = op.tip || (typeof q.tip === "function" ? q.tip(answers) : q.tip);
+      r = { s: s, tip: tip, flag: op.flag, cap: op.cap };
+    }
+    return r;
+  }
+
+  function compute() {
+    var per = {}, items = [], caps = [];
+    flow().forEach(function (q) {
+      if (!q.p) return;
+      var r = evalQ(q, answers[q.id]);
+      if (!r) return;
+      per[q.p] = per[q.p] || { num: 0, den: 0 };
+      per[q.p].num += q.w * r.s;
+      per[q.p].den += q.w;
+      if (r.cap) caps.push({ cap: r.cap, why: q.k, id: q.id });
+      items.push({ q: q, s: r.s, tip: r.tip, flag: r.flag, cap: r.cap });
+    });
+
+    var pct = {}, tw = 0, tot = 0;
+    Object.keys(PILLARS).forEach(function (k) {
+      if (per[k] && per[k].den > 0) { pct[k] = per[k].num / per[k].den; tw += PILLARS[k].w; tot += PILLARS[k].w * pct[k]; }
+    });
+    var raw = tw ? Math.round((tot / tw) * 100) : 0;
+    var capObj = caps.sort(function (a, b) { return a.cap - b.cap; })[0];
+    var score = capObj ? Math.min(raw, capObj.cap) : raw;
+
+    items.forEach(function (it) {
+      var k = it.q.p;
+      it.max = (PILLARS[k].w / tw) * (it.q.w / per[k].den) * 100;   // points this item is worth
+      it.gain = it.max * (1 - it.s);
+      if (it.cap) {
+        // Fixing a capped item also lifts the cap: gain is the real change in final score.
+        var otherCap = 100;
+        caps.forEach(function (c) { if (c.id !== it.q.id) otherCap = Math.min(otherCap, c.cap); });
+        it.gain = Math.max(it.gain, Math.min(raw + it.gain, otherCap) - score);
+      }
+      it.rank = it.gain * PILLARS[k].boost + (it.flag ? 1000 : 0);
+    });
+
+    return { pct: pct, score: score, raw: raw, cap: (capObj && capObj.cap < raw) ? capObj : null, items: items, tw: tw };
+  }
+
+  function statusOf(p) {
+    if (p >= 0.8) return { c: "ok", t: "Solid" };
+    if (p >= 0.6) return { c: "mid", t: "Room to grow" };
+    return { c: "low", t: "Needs work" };
+  }
+
+  function rankOf(score) {
+    if (score >= 85) return ["Full Bean", "You're operating at Bean Boy parity. Now keep it boring and repeatable."];
+    if (score >= 70) return ["Well Seasoned", "Strong habits with a soft spot or two. Do the first move below and you're in rare territory."];
+    if (score >= 55) return ["Simmering", "A solid base with real upside. Work the steps in order and the points come quickly."];
+    if (score >= 40) return ["Soaking Overnight", "The foundation needs time. Start with subtraction in step one, not optimization."];
+    return ["Raw Bean", "Lots of upside, which is good news. Do the first move below and ignore everything else for a month."];
+  }
+
+  /* ------------------------------------------------------------------
+     Results
+     ------------------------------------------------------------------ */
+  function finish() {
+    var R = compute();
+    var rk = R.tw ? rankOf(R.score) : ["Not enough answers", "You skipped everything that's scored. Retake it and answer at least a few questions per pillar."];
+
+    $("scoreNum").innerHTML = R.score + '<span class="score-of"> / 100</span>';
+    $("rankTitle").textContent = rk[0];
+    $("rankSub").textContent = rk[1];
+    $("ringPct").textContent = R.score;
+    $("ring").style.strokeDashoffset = String(195 - (195 * R.score / 100));
+    if (R.cap) {
+      $("capNote").hidden = false;
+      $("capNote").textContent = "Capped at " + R.cap.cap + " because of " + R.cap.why.toLowerCase() + ". Without the cap you'd be at " + R.raw + ".";
+    } else { $("capNote").hidden = true; }
+
+    // compare with last run
+    var last = null;
+    try { last = JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch (e) { last = null; }
+    var modeName = isDeep() ? "deep" : "simple";
+    if (last && typeof last.score === "number" && (last.mode || "simple") === modeName) {
+      var d = R.score - last.score;
+      $("delta").hidden = false;
+      $("delta").textContent = "Last time (" + modeName + " version): " + last.score + " on " + last.date + " (" + (d > 0 ? "+" : "") + d + ").";
+    } else { $("delta").hidden = true; }
+    $("modeTag").textContent = isDeep() ? "BEAN BOY BAROMETER · DEEP" : "BEAN BOY BAROMETER";
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify({ score: R.score, mode: modeName, date: new Date().toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) }));
+    } catch (e) { /* storage unavailable */ }
+
+    // flags
+    var flags = R.items.filter(function (it) { return it.flag; });
+    if (flags.length) {
+      $("flags").hidden = false;
+      $("flagList").innerHTML = flags.map(function (f) { return "<li>" + esc(f.flag) + "</li>"; }).join("");
+    } else { $("flags").hidden = true; }
+
+    // ladder
+    var current = null;
+    STEP_ORDER.forEach(function (k) { if (!current && R.pct[k] != null && R.pct[k] < 0.75) current = k; });
+    $("ladder").innerHTML = STEP_ORDER.map(function (k) {
+      var p = R.pct[k], has = p != null, st = has ? statusOf(p) : { c: "mid", t: "Skipped" };
+      return '<div class="rung' + (k === current ? " current" : "") + '">' +
+        '<div class="rung-n">Step ' + PILLARS[k].step + (k === current ? " · you are here" : "") + "</div>" +
+        '<div class="rung-name">' + esc(PILLARS[k].name) + "</div>" +
+        '<div class="rung-pct">' + (has ? Math.round(p * 100) : "–") + "</div>" +
+        '<span class="chip ' + st.c + '">' + st.t + "</span></div>";
+    }).join("");
+    $("ladderNote").textContent = current
+      ? "You're on step " + PILLARS[current].step + ": " + PILLARS[current].name.toLowerCase() + ". Work the steps in order: subtraction before addition, food before fitness gadgets, and all of it before biohacks."
+      : "All four steps are solid. Your edge now is Love and Engage, and keeping it all boring and repeatable.";
+
+    // moves
+    var counts = {}, moves = [];
+    var cands = R.items.slice().filter(function (it) { return it.tip && (it.flag || (it.s < 0.9 && it.gain >= 0.4)); })
+      .sort(function (a, b) { return b.rank - a.rank; });
+    function take(it) {
+      if (moves.length >= 3 || moves.indexOf(it) >= 0) return;
+      var k = it.q.p;
+      if ((counts[k] || 0) >= 2 && !it.flag) return;
+      counts[k] = (counts[k] || 0) + 1;
+      moves.push(it);
+    }
+    // Flags first, then the biggest fix in your current step (order of operations), then the rest by points.
+    cands.filter(function (it) { return it.flag; }).forEach(take);
+    if (current) { var firstInStep = cands.filter(function (it) { return it.q.p === current; })[0]; if (firstInStep) take(firstInStep); }
+    cands.forEach(take);
+    if (moves.length) {
+      $("moves").innerHTML = moves.map(function (m) {
+        var pl = PILLARS[m.q.p];
+        return '<li class="move"><div class="move-head"><strong>' + esc(m.q.k) + '</strong><span class="move-pts">' + (m.flag && m.gain < 3 ? "Fix first" : "up to +" + Math.max(1, Math.round(m.gain)) + " pts") + "</span></div>" +
+          '<span class="move-tag">' + (pl.step ? "Step " + pl.step + " · " : "") + esc(pl.name) + "</span>" +
+          "<p>" + esc(m.tip) + "</p></li>";
+      }).join("");
+    } else {
+      $("moves").innerHTML = '<li class="move"><div class="move-head"><strong>Nothing big left to fix</strong></div><p>The hard part now is staying boring: protect the habits you have and don\'t let a busy season quietly erase them.</p></li>';
     }
 
-    window.__bbSummary = "Bean Boy Barometer: " + score + "/100 — " + rank +
-      (perfect ? ". All six pillars maxed." : ". Weakest pillar: " + PILLARS[weakest].name + ".") +
+    // SLEEPS bars
+    var weakest = null, wp = 2;
+    SLEEPS_ORDER.forEach(function (k) { if (R.pct[k] != null && R.pct[k] < wp) { wp = R.pct[k]; weakest = k; } });
+    var bars = $("bars"); bars.innerHTML = "";
+    SLEEPS_ORDER.forEach(function (k) {
+      if (R.pct[k] == null) return;
+      var pc = Math.round(R.pct[k] * 100);
+      var row = document.createElement("div");
+      row.className = "bar-row";
+      row.innerHTML = '<span class="bar-label"><b>' + PILLARS[k].letter + "</b>" + esc(PILLARS[k].short) + "</span>" +
+        '<span class="bar-track"><span class="bar-fill' + (k === weakest && wp < 1 ? " weak" : "") + '"></span></span>' +
+        '<span class="bar-val">' + pc + "</span>";
+      bars.appendChild(row);
+      setTimeout(function () { row.querySelector(".bar-fill").style.width = pc + "%"; }, 60);
+    });
+
+    // strengths
+    var strong = R.items.filter(function (it) { return it.s >= 0.95; }).sort(function (a, b) { return b.max - a.max; }).slice(0, 5);
+    $("strengthWrap").hidden = !strong.length;
+    $("strengths").innerHTML = strong.map(function (it) { return "<span>" + esc(it.q.good) + "</span>"; }).join("");
+
+    // full breakdown
+    var html = "";
+    SLEEPS_ORDER.forEach(function (k) {
+      var its = R.items.filter(function (it) { return it.q.p === k; });
+      if (!its.length) return;
+      html += '<div class="bd-group"><h5>' + PILLARS[k].letter + " · " + esc(PILLARS[k].name) + " (" + Math.round(R.pct[k] * 100) + ")</h5>";
+      its.forEach(function (it) {
+        var pc = Math.round(it.s * 100);
+        html += '<div class="bd-row"><span>' + esc(it.q.k) + '</span><span class="bar-track"><span class="bar-fill' + (pc < 60 ? " weak" : "") + '" style="width:' + pc + '%"></span></span><span class="bar-val">' + pc + "</span></div>";
+      });
+      html += "</div>";
+    });
+    $("breakdown").innerHTML = html || "<p>No scored answers.</p>";
+
+    // summary text
+    var parts = SLEEPS_ORDER.filter(function (k) { return R.pct[k] != null; })
+      .map(function (k) { return PILLARS[k].short + " " + Math.round(R.pct[k] * 100); });
+    window.__bbSummary = "Bean Boy Barometer" + (isDeep() ? " (deep)" : "") + ": " + R.score + "/100 (" + rk[0] + "). " + parts.join(" · ") + "." +
+      (current ? " Working on step " + PILLARS[current].step + ": " + PILLARS[current].name.toLowerCase() + "." : " All four steps solid.") +
       " Take it at johnlague.com/barometer";
 
     show("result");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  $("startBtn").addEventListener("click", function(){ idx = 0; answers = []; show("quiz"); render(); });
-  $("backBtn").addEventListener("click", function(){ if (idx > 0) { idx--; render(); } });
-  $("restartBtn").addEventListener("click", function(){ idx = 0; answers = []; show("intro"); });
-  $("againBtn").addEventListener("click", function(){ idx = 0; answers = []; show("quiz"); render(); });
+  /* ------------------------------------------------------------------
+     Static bits: weights table, sources, last run
+     ------------------------------------------------------------------ */
+  $("wTable").innerHTML = ["X", "P", "E", "S", "L", "G"].map(function (k) {
+    var p = PILLARS[k];
+    return "<tr><td>" + (p.step ? "Step " + p.step + ": " : "") + esc(p.name) + "</td><td>" + p.w + " pts</td></tr>";
+  }).join("");
+  $("srcList").innerHTML = Object.keys(SRC).filter(function (k) { return k !== "bb"; }).map(function (k) {
+    return '<li><a href="' + SRC[k].u + '" target="_blank" rel="noopener">' + esc(SRC[k].t) + "</a></li>";
+  }).join("");
+  try {
+    var lr = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+    if (lr && typeof lr.score === "number") { $("lastRun").hidden = false; $("lastRun").textContent = "Your last score: " + lr.score + " on " + lr.date + "."; }
+  } catch (e) { /* ignore */ }
 
-  $("copyBtn").addEventListener("click", function(){
+  /* ------------------------------------------------------------------
+     Events
+     ------------------------------------------------------------------ */
+  function start() { answers = {}; curId = Q[0].id; show("quiz"); render(); }
+  $("startBtn").addEventListener("click", start);
+  $("againBtn").addEventListener("click", start);
+  $("restartBtn").addEventListener("click", function () { answers = {}; curId = null; show("intro"); });
+  $("backBtn").addEventListener("click", function () {
+    var f = flow(), i = f.findIndex(function (q) { return q.id === curId; });
+    if (i > 0) { curId = f[i - 1].id; render(); }
+  });
+  $("skipBtn").addEventListener("click", function () { answers[curId] = "skip"; advance(); });
+  $("multiNext").addEventListener("click", function () { answers[curId] = multiSel.slice(); advance(); });
+
+  document.addEventListener("keydown", function (e) {
+    if ($("quiz").hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+    var q = BY_ID[curId]; if (!q) return;
+    var n = parseInt(e.key, 10);
+    if (q.type === "multi") {
+      if (e.key === "Enter" && document.activeElement && document.activeElement.classList.contains("opt")) return;
+      if (e.key === "Enter") { e.preventDefault(); $("multiNext").click(); }
+      return;
+    }
+    if (n >= 1 && n <= q.opts.length) { e.preventDefault(); choose(n - 1); }
+  });
+
+  $("copyBtn").addEventListener("click", function () {
     var text = window.__bbSummary || "";
-    function done(){ $("toast").textContent = "Copied to clipboard."; setTimeout(function(){ $("toast").textContent = ""; }, 2600); }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else { fallback(); }
-    function fallback(){
+    function done() { $("toast").textContent = "Copied to clipboard."; setTimeout(function () { $("toast").textContent = ""; }, 2600); }
+    function fallback() {
       var ta = document.createElement("textarea");
       ta.value = text; document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); done(); }
-      catch (e) { $("toast").textContent = text; }
+      try { document.execCommand("copy"); done(); } catch (e) { $("toast").textContent = text; }
       document.body.removeChild(ta);
     }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
   });
+
+  // expose for testing
+  window.__bb = { Q: Q, PILLARS: PILLARS, compute: compute, setAnswers: function (a) { answers = a; } };
 })();
 </script>
 
