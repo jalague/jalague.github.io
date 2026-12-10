@@ -4,477 +4,867 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bubbelah Shrimp</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
 <style>
 :root{
-  --cream:#fff8f0; --ink:#3d3340; --pink:#ef8f9f; --deep:#b74d61; --sea:#9fd9d3;
-  --gold:#f4c86b; --ok:#dff4e6; --bad:#ffe0df; --water:#9edcf0; --pot:#8b8e97;
+  --ink:#3d3340; --pink:#ef8f9f; --deep:#b74d61; --line:#eadfdc;
+  --ok:#dff4e6; --okb:#73bd8a; --bad:#ffe0df; --badb:#e77d7b;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
 body{
-  margin:0; font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,sans-serif; color:var(--ink);
+  font-family:ui-rounded,"SF Pro Rounded","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink); min-height:100vh; overflow-x:hidden;
   background:
     radial-gradient(circle at 15% 10%,#fff 0 7%,transparent 7.5%),
     radial-gradient(circle at 85% 20%,#ffffffbb 0 5%,transparent 5.5%),
     linear-gradient(160deg,#ffe8e7,#fff8ef 45%,#dff4ef);
-  min-height:100vh; overflow-x:hidden;
 }
-.shell{max-width:900px;margin:auto;padding:28px 18px 60px}
+button{font:inherit;color:inherit}
+.shell{max-width:660px;margin:0 auto;padding:22px 14px 40px}
 .card{
-  background:#fffdf9dd; border:2px solid #fff; border-radius:28px; padding:28px;
-  box-shadow:0 18px 55px #a46b7130; backdrop-filter:blur(8px)
+  background:#fffdf9e6; border:2px solid #fff; border-radius:28px; padding:14px 22px 24px;
+  box-shadow:0 18px 55px #a46b7130; backdrop-filter:blur(8px);
 }
-.top{display:flex;justify-content:space-between;gap:22px;align-items:center}
-.kicker{font-weight:900;color:var(--deep);text-transform:uppercase;letter-spacing:2px;font-size:12px}
-h1{margin:0;font-size:clamp(36px,8vw,72px);letter-spacing:-3px;line-height:1}
-.sub{font-size:18px;max-width:650px;margin:10px 0 0}
-.shrimp-wrap{position:relative;text-align:center;min-width:130px}
-.shrimp{
-  font-size:100px; filter:drop-shadow(0 8px 6px #b96a6a30);
-  transition:.3s; user-select:none; animation:shrimpFloat 2s ease-in-out infinite;
-}
-.shrimp-shadow{height:13px;width:82px;border-radius:50%;background:#8f6a7040;margin:-8px auto 0;animation:shadowPulse 2s ease-in-out infinite}
-.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;justify-content:center}
-.mini-badge{font-size:12px;font-weight:900;padding:6px 9px;border-radius:999px;background:#f9e3e7;color:#8f4051}
-@keyframes shrimpFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(3deg)}}
-@keyframes shadowPulse{50%{transform:scaleX(.78);opacity:.55}}
-.shrimp.correct{animation:bounce .5s}
-.shrimp.wrong{animation:shake .4s}
-@keyframes bounce{50%{transform:translateY(-18px) rotate(-8deg)}}
-@keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
 
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-.pill{background:#fff;border:1px solid #eadbd6;border-radius:999px;padding:8px 13px;font-weight:800}
-.bar{height:10px;background:#eee4df;border-radius:99px;overflow:hidden;margin-top:8px}
-.bar>div{height:100%;background:var(--pink);transition:.3s}
-.question-shell{
-  position:relative; margin-top:18px; padding:20px;border-radius:22px;
-  background:linear-gradient(145deg,#fff,#fff8f3);border:1px solid #f1e3de
+/* HUD */
+.hud{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px}
+.brand{font-weight:900;color:var(--deep);letter-spacing:1.6px;text-transform:uppercase;font-size:12px;white-space:nowrap}
+.hud-right{display:flex;align-items:center;gap:7px}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px;
+  font-weight:850;font-size:14px;display:inline-flex;gap:6px;align-items:center;white-space:nowrap;
 }
-.question-shell:before{content:"🫧";position:absolute;right:14px;top:10px;opacity:.55;font-size:25px}
-.heat{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:900;color:#a84b4b}
-.pan-dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#e6d8d2;margin-right:5px}
-.pan-dot.hot{background:#ed7a68;box-shadow:0 0 9px #ed7a68}
-.q{font-size:clamp(22px,4vw,34px);font-weight:900;line-height:1.12;margin:18px 0 20px}
-.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{font:inherit}
-.ans,.primary,.secondary{border:0;border-radius:16px;padding:15px 17px;cursor:pointer;font-weight:850;transition:.15s}
-.ans{background:#fff;border:2px solid #eadfdc;text-align:left}
-.ans:hover{transform:translateY(-2px);border-color:var(--pink)}
-.ans.good{background:var(--ok);border-color:#73bd8a}
-.ans.bad{background:var(--bad);border-color:#e77d7b}
-.feedback{min-height:54px;margin-top:16px;font-weight:750;line-height:1.4}
-.primary{background:var(--deep);color:white}
-.secondary{background:#eee4df;color:var(--ink)}
-.hidden{display:none}
-.coral-strip{font-size:28px;letter-spacing:9px;text-align:center;opacity:.45;margin:18px 0 0}
-.footer{opacity:.6;text-align:center;margin-top:20px;font-size:13px}
+.chip .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;opacity:.5;font-weight:900}
+.chip.streak{background:#fff6dc;border-color:#f3dc9a}
+.heat i{width:10px;height:10px;border-radius:50%;background:#eadcd6;display:inline-block;transition:background .3s,box-shadow .3s}
+.heat i.on{background:#ff7a45;box-shadow:0 0 8px #ff7a45}
+.heat.h2 i.on{animation:throb .45s ease-in-out infinite alternate}
+@keyframes throb{to{box-shadow:0 0 14px #ff5a2a;transform:scale(1.15)}}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:999px;width:34px;height:34px;cursor:pointer;font-size:15px;line-height:1;padding:0}
+.icon-btn:hover{border-color:var(--pink)}
+[data-phase="intro"] .chip,[data-phase="intro"] .brand{visibility:hidden}
+
+/* Stage */
+.stage-wrap{max-width:470px;margin:0 auto}
+#stage{width:100%;height:auto;display:block;overflow:visible}
+#shrimp{cursor:pointer;
+  --body:#f9c0cb; --edge:#dd8597; --fan:#f4a3b1;
+}
+[data-heat="1"] #shrimp{--body:#f9aaa6; --edge:#d9787a; --fan:#f58f8c}
+[data-heat="2"] #shrimp,[data-heat="3"] #shrimp{--body:#f78c74; --edge:#cf614f; --fan:#f2715c}
+#shrimp.fried{--body:#ebb550; --edge:#b77a2c; --fan:#ec5a3f}
+.seg,.bump{fill:var(--body);stroke:var(--edge);stroke-width:2;transition:fill .6s,stroke .6s}
+.bump{stroke-width:1.4}
+.fanlobe{fill:var(--fan);stroke:var(--edge);stroke-width:1.6;transition:fill .6s,stroke .6s}
+.shine{fill:#fff;opacity:.32}
+.band{fill:none;stroke:var(--edge);stroke-width:1.6;stroke-linecap:round;opacity:.75;transition:stroke .6s}
+.backshine{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.35}
+.fried .band{opacity:.35}
+#ripples ellipse{fill:none;stroke:#fff;stroke-width:1.4;opacity:.6;transform-box:fill-box;transform-origin:center;animation:ripple 2.4s ease-in-out infinite}
+#ripples ellipse:nth-child(2){animation-delay:-1.2s}
+@keyframes ripple{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.15);opacity:.25}}
+.ant path{fill:none;stroke:var(--edge);stroke-width:1.8;stroke-linecap:round;transition:stroke .6s}
+.leg{stroke:var(--edge);stroke-width:2.2;stroke-linecap:round}
+.batter,.crumbs{opacity:0;transition:opacity .5s}
+.fried .batter,.fried .crumbs{opacity:1}
+.crumbs circle{fill:#c4842f;opacity:.75}
+.snap,.snap *{transition:none!important}
+
+/* face */
+.fp{opacity:0;transition:opacity .12s}
+.face-calm :is(.eye-open,.m-smile),
+.face-warm :is(.eye-open,.brow,.sweat1,.m-flat),
+.face-hot  :is(.eye-open,.brow,.sweat1,.sweat2,.m-wavy),
+.face-happy :is(.eye-happy,.m-grin),
+.face-ouch :is(.eye-open,.brow,.sweat1,.m-o),
+.face-fried :is(.eye-closed,.m-smile),
+.face-cool :is(.shades,.m-grin){opacity:1}
+.stroke{fill:none;stroke:#3d3340;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ew{fill:#fff;stroke:var(--edge);stroke-width:1.2}
+#pupil{fill:#3d3340;transform-box:fill-box;transform-origin:center;transition:transform .2s}
+.face-hot #pupil{transform:scale(.7)}
+.face-ouch #pupil{transform:scale(.42)}
+.hl{fill:#fff}
+.cheek{fill:#ff7f98;opacity:.45}
+.m-o,.m-grin{fill:#8f4051}
+.m-grin{stroke:#3d3340;stroke-width:1.4;stroke-linejoin:round}
+.sweat{fill:#bdeafa;stroke:#5fb6d9;stroke-width:.8;animation:drip 1.3s ease-in infinite}
+.sweat2{animation-delay:.6s}
+@keyframes drip{0%{transform:translateY(-2px)}100%{transform:translateY(3px)}}
+
+/* shrimp motion */
+#shrimpMove,#shrimpShake,#shrimpIdle{transform-box:fill-box;transform-origin:50% 65%}
+#shrimpIdle{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-3px) rotate(1.5deg)}}
+[data-heat="2"] #shrimpShake,[data-heat="3"] #shrimpShake{animation:tremble .16s linear infinite}
+@keyframes tremble{0%,100%{transform:translateX(0)}25%{transform:translateX(-.9px)}75%{transform:translateX(.9px)}}
+.ant{transform-box:fill-box;transform-origin:96% 100%;animation:wig 2.2s ease-in-out infinite}
+[data-heat="2"] .ant,[data-heat="3"] .ant{animation-duration:.45s}
+@keyframes wig{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+.leg{transform-box:fill-box;transform-origin:50% 0;animation:kick .6s ease-in-out infinite alternate}
+.leg:nth-child(2n){animation-delay:-.3s}
+[data-heat="2"] .leg,[data-heat="3"] .leg{animation-duration:.18s}
+@keyframes kick{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+#fan{transform-box:fill-box;transform-origin:50% 100%;animation:flick 3.4s ease-in-out infinite}
+@keyframes flick{0%,80%,100%{transform:rotate(0)}86%{transform:rotate(-14deg)}92%{transform:rotate(9deg)}}
+.eye-open{transform-box:fill-box;transform-origin:center;animation:blink 4.8s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+#shrimp.fried :is(#shrimpIdle,#shrimpShake,.ant,.leg,#fan){animation:none}
+
+/* pan + stove */
+.fl{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.fk{transform-box:fill-box;transform-origin:50% 100%;animation:flame .34s ease-in-out infinite alternate}
+.fl:nth-child(2n) .fk{animation-delay:-.17s;animation-duration:.28s}
+@keyframes flame{from{transform:scale(.9,.96)}to{transform:scale(1.07,1.12)}}
+[data-heat="0"] .fl{transform:scale(.7,.42)}
+[data-heat="1"] .fl{transform:scale(.85,.75)}
+[data-heat="2"] .fl{transform:scale(1,1.15)}
+[data-heat="3"] .fl{transform:scale(1.25,1.75)}
+.fo{fill:#ff8a3d;transition:fill .4s}
+.fi{fill:#ffd45f;transition:fill .4s}
+[data-heat="0"] .fo{fill:#5aa8ff}
+[data-heat="0"] .fi{fill:#d2e8ff}
+#glow{opacity:0;transition:opacity .6s}
+[data-heat="0"] #glow{opacity:.1}
+[data-heat="1"] #glow{opacity:.3}
+[data-heat="2"] #glow{opacity:.6}
+[data-heat="3"] #glow{opacity:1}
+#steam{opacity:0;transition:opacity .8s}
+[data-heat="2"] #steam{opacity:.55}
+[data-heat="3"] #steam,#stage.steamy #steam{opacity:.95}
+.stm{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;animation:rise 1.9s linear infinite}
+.stm:nth-child(2){animation-delay:-.65s}
+.stm:nth-child(3){animation-delay:-1.3s}
+@keyframes rise{0%{transform:translateY(8px);opacity:0}30%{opacity:.9}100%{transform:translateY(-24px);opacity:0}}
+.ob{fill:#fff7da;stroke:#e5a43a;stroke-width:.8;transform-box:fill-box;transform-origin:center}
+.splat{fill:#f8cb5c}
+
+/* content */
+.center{text-align:center}
+h1{margin:6px 0 0;font-size:clamp(34px,7vw,54px);letter-spacing:-2px;line-height:1}
+.tag{font-weight:900;color:var(--deep);letter-spacing:1.4px;text-transform:uppercase;font-size:12px;margin:10px 0 0}
+.rule{font-size:16px;line-height:1.45;max-width:400px;margin:14px auto 18px;opacity:.85}
+.best-line{font-size:13px;font-weight:800;opacity:.5;margin:12px 0 0}
+.primary{
+  background:var(--deep);color:#fff;border:0;border-radius:16px;padding:13px 20px;
+  font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 8px 20px #b74d6138;transition:transform .15s,box-shadow .15s;
+}
+.primary:hover{transform:translateY(-2px);box-shadow:0 11px 24px #b74d6145}
+.primary:active{transform:translateY(1px) scale(.98)}
+.big{font-size:18px;padding:14px 24px}
+
+.progress{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:900;margin-top:6px}
+.progress .bar{flex:1;height:7px;background:#f0e5e1;border-radius:99px;overflow:hidden}
+.progress .bar i{display:block;height:100%;width:0;background:var(--pink);border-radius:99px;transition:width .4s ease}
+.progress span{opacity:.5;min-width:42px;text-align:right}
+.q{font-size:clamp(20px,3.6vw,27px);font-weight:900;line-height:1.18;margin:14px 0 16px;letter-spacing:-.3px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ans{
+  display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:2px solid var(--line);
+  border-radius:16px;padding:12px 14px;font-weight:800;font-size:15.5px;cursor:pointer;
+  transition:transform .15s,border-color .15s,background .2s,opacity .2s;
+}
+.ans:hover:not(:disabled){transform:translateY(-2px);border-color:var(--pink)}
+.ans:active:not(:disabled){transform:scale(.98)}
+.ans:disabled{cursor:default}
+.ans .k{flex:none;width:22px;height:22px;border-radius:7px;background:#f6ece8;font-size:12px;display:grid;place-items:center;font-weight:900;opacity:.7}
+.ans.good{background:var(--ok);border-color:var(--okb)}
+.ans.bad{background:var(--bad);border-color:var(--badb)}
+.ans.dim{opacity:.5}
+@media (hover:none){.ans .k{display:none}}
+.after{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;margin-top:14px;min-height:46px}
+.feedback{flex:1;line-height:1.42;font-size:15px}
+.feedback b{color:var(--deep);font-weight:950}
+.feedback.miss b{color:#c2513c}
+
+.res-title{font-size:clamp(32px,6vw,44px);letter-spacing:-1.5px;margin:10px 0 0;line-height:1.05}
+.res-line{margin:8px 0 16px;font-size:16px;opacity:.8}
+.res-stats{display:flex;justify-content:center;gap:10px;margin:0 auto 18px;max-width:420px}
+.res-stats div{flex:1;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 8px}
+.res-stats span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;font-weight:900;opacity:.5}
+.res-stats b{font-size:22px;font-weight:950}
+.new-best{display:inline-block;margin:0 0 14px;padding:6px 12px;border-radius:999px;font-weight:950;font-size:13px;
+  background:linear-gradient(90deg,#ffe28a,#ffc6d0,#ffe28a);background-size:200% 100%;animation:shimmer 1.6s linear infinite;color:#8f4051}
+@keyframes shimmer{to{background-position:-200% 0}}
+
+/* particles */
+.pt{position:fixed;left:0;top:0;pointer-events:none;z-index:60;will-change:transform,opacity;line-height:1}
+.pt.dot{border-radius:50%;box-shadow:inset -1px -1px 0 #0000001a}
+.floaty{font-weight:950;color:var(--deep);font-size:22px;text-shadow:0 2px 0 #fff}
 
 .ocean-deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
 .bubble{position:absolute;bottom:-80px;border:2px solid #ffffffaa;border-radius:50%;background:#ffffff28;animation:floatUp linear infinite}
-.seaweed{position:absolute;bottom:-10px;font-size:80px;opacity:.24;filter:saturate(.7);animation:sway 3s ease-in-out infinite alternate;transform-origin:bottom}
-.sparkle{position:fixed;pointer-events:none;font-size:22px;animation:pop .8s forwards;z-index:30}
-@keyframes floatUp{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.8}50%{transform:translateY(-55vh) translateX(22px)}100%{transform:translateY(-115vh) translateX(-18px);opacity:0}}
-@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
-@keyframes pop{0%{transform:scale(.2);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.6) rotate(80deg);opacity:0}}
+@keyframes floatUp{0%{transform:translateY(0);opacity:0}10%{opacity:.8}50%{transform:translateY(-55vh) translateX(22px)}100%{transform:translateY(-115vh) translateX(-18px);opacity:0}}
 
-.overlay{position:fixed;inset:0;background:#382b32d9;display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
-.overlay.hidden{display:none}
-.modal{max-width:560px;background:#fff8ef;border-radius:28px;padding:28px;text-align:center;box-shadow:0 20px 60px #00000030}
-.cooked-title{font-size:44px;font-weight:1000;letter-spacing:-1px;color:#b74d61;margin:6px 0}
-.cooked-sub{margin-top:10px;line-height:1.4}
-
-/* Boiling animation */
-.boil-scene{position:relative;height:280px;margin:6px auto 8px;width:100%;max-width:400px}
-.burner{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;width:170px;height:18px;background:#4c3b43;border-radius:999px}
-.flame{
-  position:absolute;bottom:28px;width:26px;height:38px;left:50%;transform:translateX(-50%);
-  background:radial-gradient(circle at 50% 65%, #ffd45f 0 30%, #ff8a3d 31% 70%, #d9562a 71% 100%);
-  clip-path:polygon(50% 0, 72% 26%, 100% 62%, 78% 100%, 50% 82%, 22% 100%, 0 62%, 28% 26%);
-  filter:drop-shadow(0 0 9px #ff9e46); animation:flicker .4s infinite alternate;
-}
-.flame.f2{left:42%;height:28px;width:20px;animation-delay:.15s}
-.flame.f3{left:58%;height:30px;width:22px;animation-delay:.28s}
-@keyframes flicker{from{transform:translateX(-50%) scale(.95)}to{transform:translateX(-50%) scale(1.08)}}
-
-.pot{
-  position:absolute;left:50%;bottom:46px;transform:translateX(-50%);
-  width:250px;height:160px;background:linear-gradient(180deg,#a8adb7,#8d9099 40%,#72757e 100%);
-  border-radius:0 0 36px 36px; border:5px solid #666872; overflow:hidden;
-}
-.pot:before,.pot:after{
-  content:"";position:absolute;top:50px;width:42px;height:42px;border:6px solid #6f727b;border-radius:50%;
-}
-.pot:before{left:-26px}.pot:after{right:-26px}
-.pot-rim{
-  position:absolute;left:50%;bottom:190px;transform:translateX(-50%);
-  width:270px;height:28px;border-radius:999px;background:linear-gradient(180deg,#c4c8d0,#8b8f98);
-  border:5px solid #696c74;
-}
-.water{
-  position:absolute;left:10px;right:10px;bottom:10px;height:95px;border-radius:0 0 26px 26px;
-  background:linear-gradient(180deg,#bfefff,#85d7f0); overflow:hidden;
-}
-.water:before{
-  content:"";position:absolute;left:-10px;right:-10px;top:-8px;height:18px;
-  background:radial-gradient(circle at 15px 13px,#dff8ff 0 10px,transparent 11px) repeat-x;
-  background-size:36px 22px; opacity:.85; animation:wave 1.3s linear infinite;
-}
-@keyframes wave{from{transform:translateX(0)}to{transform:translateX(36px)}}
-
-.boil-bubble{
-  position:absolute;bottom:8px;border-radius:50%;background:#ecfcff80;border:2px solid #ffffffb8;
-  animation:boilUp linear infinite;
-}
-@keyframes boilUp{
-  0%{transform:translateY(0) scale(.5);opacity:0}
-  12%{opacity:1}
-  100%{transform:translateY(-95px) scale(1.15);opacity:0}
-}
-
-.overlay-shrimp{
-  position:absolute;left:50%;top:18px;transform:translateX(-50%);
-  font-size:82px; animation:dropIn 1.1s ease-in forwards, bobBoil .8s ease-in-out 1.1s infinite alternate;
-  filter:drop-shadow(0 5px 6px #00000022) hue-rotate(0deg) saturate(1);
-}
-.overlay-shrimp.boiled{
-  color:#ff7c68; text-shadow:0 0 12px #ffb199;
-}
-@keyframes dropIn{
-  0%{top:-28px;transform:translateX(-50%) rotate(-18deg) scale(1.05)}
-  60%{top:86px;transform:translateX(-50%) rotate(8deg) scale(1)}
-  80%{top:78px}
-  100%{top:86px;transform:translateX(-50%) rotate(6deg)}
-}
-@keyframes bobBoil{
-  from{transform:translateX(-50%) translateY(0) rotate(4deg)}
-  to{transform:translateX(-50%) translateY(-8px) rotate(-5deg)}
-}
-
-.steam{
-  position:absolute;bottom:214px;left:50%;width:16px;height:54px;border-radius:999px;
-  background:linear-gradient(180deg,#ffffffbb,#ffffff10);filter:blur(2px);opacity:0;
-  animation:steamUp 1.2s linear infinite;
-}
-.steam.s1{transform:translateX(-74px);animation-delay:.1s}
-.steam.s2{transform:translateX(-14px);animation-delay:.5s}
-.steam.s3{transform:translateX(44px);animation-delay:.9s}
-@keyframes steamUp{
-  0%{opacity:0;transform:translateY(0) scale(.7)}
-  30%{opacity:.75}
-  100%{opacity:0;transform:translateY(-50px) scale(1.25)}
-}
-
-
-.intro-overlay{
-  position:fixed; inset:0; z-index:25; display:flex; align-items:flex-start; justify-content:center;
-  overflow-y:auto; padding:16px; background:
-    radial-gradient(circle at 20% 20%,#ffffff55 0 7%,transparent 8%),
-    linear-gradient(160deg,#f8cfd6ee,#fff4e7f2 48%,#cdeee8ee);
-  backdrop-filter:blur(7px);
-}
-.intro-overlay.hidden{display:none}
-.intro-card{
-  width:min(700px,100%); background:#fffdf9f5; border:2px solid #fff; border-radius:30px;
-  box-shadow:0 24px 70px #74495538; padding:24px; text-align:center; position:relative; overflow:hidden;
-  margin:6px auto 24px;
-}
-.intro-card:before,.intro-card:after{
-  content:"🫧"; position:absolute; font-size:48px; opacity:.35;
-}
-.intro-card:before{left:24px;top:22px}
-.intro-card:after{right:26px;bottom:22px}
-.intro-shrimp{font-size:72px; animation:shrimpFloat 2s ease-in-out infinite; margin-bottom:2px}
-.intro-title{font-size:clamp(36px,6.3vw,60px);line-height:.95;letter-spacing:-2.5px;margin:0}
-.intro-tag{font-weight:950;color:var(--deep);letter-spacing:1.4px;text-transform:uppercase;font-size:12px;margin-top:10px}
-.intro-copy{font-size:17px;line-height:1.45;max-width:590px;margin:14px auto 18px}
-.intro-rules{
-  display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0 18px; text-align:left;
-}
-.intro-rule{
-  background:#fff; border:1px solid #eededb; border-radius:18px; padding:14px; min-height:118px;
-}
-.intro-rule .icon{font-size:28px;display:block;margin-bottom:6px}
-.intro-rule strong{display:block;font-size:15px;margin-bottom:5px}
-.intro-rule span{font-size:13px;line-height:1.4;opacity:.8}
-.intro-objective{
-  background:linear-gradient(145deg,#fff0f3,#fff9ec); border:1px solid #f0d7d9; border-radius:18px;
-  padding:13px 16px; font-weight:850; line-height:1.4; margin-bottom:16px;
-}
-.intro-start{
-  background:var(--deep);color:#fff;border:0;border-radius:18px;padding:14px 22px;
-  font-size:18px;font-weight:950;cursor:pointer;box-shadow:0 9px 22px #b74d6140;transition:.15s;
-}
-.intro-start:hover{transform:translateY(-2px) scale(1.01)}
-
-@media(max-height:900px){
-  .intro-overlay{padding:10px 14px}
-  .intro-card{padding:20px}
-  .intro-shrimp{font-size:60px}
-  .intro-tag{margin-top:6px}
-  .intro-copy{font-size:16px;margin:10px auto 14px}
-  .intro-rules{margin:14px 0 14px}
-  .intro-rule{min-height:104px;padding:12px}
-  .intro-objective{margin-bottom:12px}
-}
-@media(max-width:650px){
-  .intro-card{padding:24px 18px}
-  .intro-rules{grid-template-columns:1fr}
-  .intro-rule{min-height:auto}
-  .intro-shrimp{font-size:76px}
-}
-
-@media(max-width:620px){
+@media (max-width:540px){
+  .card{padding:12px 14px 20px;border-radius:24px}
   .answers{grid-template-columns:1fr}
-  .card{padding:20px}
-  .shrimp{font-size:76px}
-  .boil-scene{height:250px}
-  .pot{width:220px;height:145px}
-  .pot-rim{width:238px;bottom:176px}
+  .after{flex-direction:column;align-items:stretch}
+  .after .primary{align-self:flex-end}
+  .brand{display:none}
+  .hud{justify-content:flex-end}
+  .hud-right{gap:6px}
+  .chip{padding:6px 9px}
+  #scoreChip .lbl,#streakChip .lbl{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  #shrimpIdle,#shrimpShake,.ant,.leg,#fan,.bubble,.sweat{animation:none!important}
 }
 </style>
 </head>
 <body>
 
-<div id="intro" class="intro-overlay">
-  <div class="intro-card">
-    <div class="intro-shrimp">🦐</div>
-    <h1 class="intro-title">Bubbelah Shrimp</h1>
-    <p class="intro-copy">
-      You are Bubbelah: a highly educated shrimp with an alarmingly strong grasp of world geography.
-      Your job is simple — survive a run of genuinely difficult geography questions and prove that
-      crustaceans can, in fact, understand exclaves, rivers, borders, capitals, and obscure regional geography.
-    </p>
-
-    <div class="intro-rules">
-      <div class="intro-rule">
-        <span class="icon">🌍</span>
-        <strong>Expect real geography</strong>
-        <span>Advanced questions about countries, capitals, borders, rivers, islands, exclaves, and weird geographic edge cases.</span>
-      </div>
-      <div class="intro-rule">
-        <span class="icon">🔥</span>
-        <strong>Three wrong = boiled</strong>
-        <span>Every mistake heats the water. Miss three questions and Bubbelah gets fully boiled.</span>
-      </div>
-      <div class="intro-rule">
-        <span class="icon">🏆</span>
-        <strong>Build your score</strong>
-        <span>Correct answers earn points. Streaks earn more. The objective is to survive as long as possible and rack up a ridiculous score.</span>
-      </div>
-    </div>
-
-    <div class="intro-objective">
-      Objective: stay raw, keep the streak alive, and make it through the geography gauntlet without getting cooked.
-    </div>
-
-    <button id="startGame" class="intro-start">Enter the Frying Pan 🔥🦐</button>
-  </div>
-</div>
-
 <div class="ocean-deco" aria-hidden="true">
   <div class="bubble" style="left:7%;width:24px;height:24px;animation-duration:9s"></div>
-  <div class="bubble" style="left:20%;width:13px;height:13px;animation-duration:7s;animation-delay:2s"></div>
-  <div class="bubble" style="left:42%;width:32px;height:32px;animation-duration:11s;animation-delay:1s"></div>
+  <div class="bubble" style="left:24%;width:13px;height:13px;animation-duration:7s;animation-delay:2s"></div>
   <div class="bubble" style="left:69%;width:18px;height:18px;animation-duration:8s;animation-delay:3s"></div>
-  <div class="bubble" style="left:87%;width:38px;height:38px;animation-duration:12s"></div>
-  <div class="seaweed" style="left:2%">🌿</div>
-  <div class="seaweed" style="right:3%;animation-delay:.8s">🌿</div>
+  <div class="bubble" style="left:88%;width:34px;height:34px;animation-duration:12s"></div>
 </div>
 
-<div class="shell">
-  <div class="card">
-    <div class="top">
-      <div>
-        <h1>Bubbelah Shrimp</h1>
-        <p class="sub">Challenging geography game for the smartest shrimp only. Get the question right and Bubbelah thrives. Miss three and… well… let’s just say you’ll feel like a real <strong>JUMBO shrimp.</strong></p>
+<main class="shell">
+  <div class="card" id="card" data-phase="intro">
+    <header class="hud">
+      <div class="brand">Bubbelah Shrimp</div>
+      <div class="hud-right">
+        <div class="chip" id="scoreChip"><span class="lbl">Score</span><b id="score">0</b></div>
+        <div class="chip streak" id="streakChip" hidden><span class="lbl">Streak</span><b>×<span id="streak">0</span></b></div>
+        <div class="chip heat" id="heatChip" title="Misses in a row"><span class="lbl">Heat</span><i></i><i></i><i></i></div>
+        <button class="icon-btn" id="mute" type="button" aria-label="Mute sound" aria-pressed="false">🔊</button>
       </div>
-      <div class="shrimp-wrap">
-        <div id="shrimp" class="shrimp" aria-label="Bubbelah the shrimp">🦐</div>
-        <div class="shrimp-shadow"></div>
-        <div class="badge-row">
-          <span class="mini-badge">raw</span>
-          <span class="mini-badge">brilliant</span>
-          <span class="mini-badge">shrimp</span>
-        </div>
-      </div>
+    </header>
+
+    <div class="stage-wrap" id="stageWrap">
+      <svg id="stage" viewBox="40 30 310 166" data-heat="off" role="img" aria-label="Bubbelah the shrimp, sitting in a frying pan">
+        <defs>
+          <linearGradient id="gPan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f5160"/><stop offset="1" stop-color="#3a2f38"/></linearGradient>
+          <radialGradient id="gOil" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".7" stop-color="#f6c45c"/><stop offset="1" stop-color="#e7a53a"/></radialGradient>
+          <radialGradient id="gGlow"><stop offset="0" stop-color="#ff6a2b" stop-opacity=".85"/><stop offset="1" stop-color="#ff6a2b" stop-opacity="0"/></radialGradient>
+          <filter id="fBlur" x="-60%" y="-30%" width="220%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
+          <clipPath id="aboveOil" clipPathUnits="userSpaceOnUse"><rect x="0" y="-200" width="400" height="333"/></clipPath>
+          <path id="flameP" d="M0 0 C-7 0 -8 -8 -4 -13 C-2 -16 0 -20 0 -24 C3 -19 8 -14 7 -7 C6 -2 4 0 0 0Z"/>
+        </defs>
+
+        <ellipse id="glow" cx="160" cy="172" rx="100" ry="20" fill="url(#gGlow)"/>
+        <rect x="98" y="164" width="6" height="18" rx="2" fill="#4c3b43"/>
+        <rect x="216" y="164" width="6" height="18" rx="2" fill="#4c3b43"/>
+        <g id="flames"></g>
+        <rect x="92" y="180" width="136" height="9" rx="4.5" fill="#4c3b43"/>
+
+        <ellipse cx="160" cy="128" rx="94" ry="18" fill="#7a6b79"/>
+        <ellipse cx="160" cy="129" rx="88" ry="15" fill="#2f262d"/>
+        <ellipse id="oil" cx="160" cy="131" rx="84" ry="11.5" fill="url(#gOil)"/>
+        <ellipse cx="135" cy="127" rx="22" ry="3" fill="#fff" opacity=".35"/>
+        <g id="bubbles"></g>
+
+        <g clip-path="url(#aboveOil)">
+        <g id="shrimp" class="face-calm">
+          <g id="shrimpMove"><g id="shrimpShake"><g id="shrimpIdle">
+            <g class="ant"><path d="M195 81 Q186 44 150 48"/><path d="M199 83 Q201 38 163 33"/></g>
+            <g id="legs"></g>
+            <g id="fan"></g>
+            <g id="batter" class="batter"></g>
+            <g id="segs"></g>
+            <g id="crumbs" class="crumbs"></g>
+            <g class="face">
+              <ellipse class="cheek" cx="201" cy="103.5" rx="3.8" ry="2.4"/>
+              <g class="fp eye-open"><circle class="ew" cx="195" cy="92" r="7.5"/><circle id="pupil" cx="196.8" cy="92.6" r="4.2"/><circle class="hl" cx="198.3" cy="90.6" r="1.5"/></g>
+              <path class="fp eye-happy stroke" d="M189 94 Q195 86 201 94"/>
+              <path class="fp eye-closed stroke" d="M189 91.5 Q195 97.5 201 91.5"/>
+              <path class="fp brow stroke" d="M189 84 L200.5 80.5"/>
+              <path class="fp m-smile stroke" d="M197 107 Q200.5 110.5 204 106.5"/>
+              <path class="fp m-flat stroke" d="M198 108.5 L204 107.8"/>
+              <path class="fp m-wavy stroke" d="M196.5 108.5 q1.5 -2 3 0 t3 0 t3 0"/>
+              <ellipse class="fp m-o" cx="201" cy="108.5" rx="2.2" ry="2.8"/>
+              <path class="fp m-grin" d="M196.5 105.5 Q201 114 205.5 105 Z"/>
+              <g transform="translate(177 87)"><path class="fp sweat sweat1" d="M0 -5 C2 -2 3 0 3 1.5 A3 3 0 0 1 -3 1.5 C-3 0 -2 -2 0 -5Z"/></g>
+              <g transform="translate(173 98)"><path class="fp sweat sweat2" d="M0 -5 C2 -2 3 0 3 1.5 A3 3 0 0 1 -3 1.5 C-3 0 -2 -2 0 -5Z"/></g>
+              <g class="fp shades" id="shades">
+                <path d="M177 88 L188 89" stroke="#2b2430" stroke-width="2" stroke-linecap="round"/>
+                <path d="M187 86.5 h17 a2 2 0 0 1 2 2 v2.5 a6 6 0 0 1 -6 6 h-6 a7 7 0 0 1 -7 -7 z" fill="#2b2430"/>
+                <path d="M191 89.5 h4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+              </g>
+            </g>
+          </g></g></g>
+        </g>
+        </g>
+        <g id="ripples">
+          <ellipse cx="192" cy="133" rx="16" ry="3"/>
+          <ellipse cx="128" cy="133" rx="9.5" ry="2.2"/>
+        </g>
+
+        <path d="M66 128 A94 18 0 0 0 254 128 L236 162 Q234 168 226 168 L94 168 Q86 168 84 162 Z" fill="url(#gPan)"/>
+        <path d="M66 128 A94 18 0 0 0 254 128" fill="none" stroke="#8d7f8d" stroke-width="3" stroke-linecap="round"/>
+        <path d="M92 150 Q120 158 150 159" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".12"/>
+        <path d="M248 133 L330 117 Q342 115 343 123 Q344 131 332 132 L252 143 Z" fill="#3a2f36"/>
+        <circle cx="331" cy="124" r="3.5" fill="#fff" opacity=".5"/>
+
+        <g id="steam" filter="url(#fBlur)">
+          <path class="stm" d="M135 116 c-6 -9 6 -15 0 -24 c-6 -9 6 -15 0 -24"/>
+          <path class="stm" d="M162 112 c-6 -9 6 -15 0 -24 c-6 -9 6 -15 0 -24"/>
+          <path class="stm" d="M190 116 c-6 -9 6 -15 0 -24 c-6 -9 6 -15 0 -24"/>
+        </g>
+        <g id="splats"></g>
+      </svg>
     </div>
 
-    <div class="stats">
-      <div class="pill">Score: <span id="score">0</span></div>
-      <div class="pill">Streak: <span id="streak">0</span></div>
-      <div class="pill">Bubbelah: <span id="lives">❤️❤️❤️</span></div>
-      <div class="pill">Question <span id="num">1</span>/<span id="total"></span></div>
-    </div>
-    <div class="bar"><div id="progress"></div></div>
+    <section id="intro" class="center">
+      <h1>Bubbelah Shrimp</h1>
+      <p class="tag">10 questions · Easy to hard</p>
+      <p class="rule">Miss three in a row and Bubbelah gets fried. Get one right and the pan cools down.</p>
+      <button id="startBtn" class="primary big" type="button">Turn on the stove 🔥</button>
+      <p id="bestIntro" class="best-line" hidden></p>
+    </section>
 
-    <div class="question-shell">
-      <div class="heat">BOIL ALERT <span id="heatdots"><i class="pan-dot"></i><i class="pan-dot"></i><i class="pan-dot"></i></span></div>
-      <div id="question" class="q"></div>
+    <section id="play" hidden>
+      <div class="progress"><div class="bar"><i id="bar"></i></div><span id="count">1 / 25</span></div>
+      <h2 id="question" class="q"></h2>
       <div id="answers" class="answers"></div>
-      <div id="feedback" class="feedback"></div>
-    </div>
-
-    <button id="next" class="primary hidden">Next question →</button>
-    <div class="coral-strip" aria-hidden="true">🪸 🫧 🐚 🫧 🪸</div>
-  </div>
-  <div class="footer">Single-file local game. Stronger boil consequences. Cleaner layout.</div>
-</div>
-
-<div id="cook" class="overlay hidden">
-  <div class="modal">
-    <div class="boil-scene" aria-hidden="true">
-      <div class="steam s1"></div>
-      <div class="steam s2"></div>
-      <div class="steam s3"></div>
-      <div class="pot-rim"></div>
-      <div class="pot">
-        <div class="water" id="water">
-          <div class="boil-bubble" style="left:22px;width:12px;height:12px;animation-duration:1.1s"></div>
-          <div class="boil-bubble" style="left:56px;width:16px;height:16px;animation-duration:1.4s;animation-delay:.2s"></div>
-          <div class="boil-bubble" style="left:90px;width:10px;height:10px;animation-duration:1s;animation-delay:.5s"></div>
-          <div class="boil-bubble" style="left:132px;width:15px;height:15px;animation-duration:1.25s;animation-delay:.1s"></div>
-          <div class="boil-bubble" style="left:168px;width:11px;height:11px;animation-duration:1.05s;animation-delay:.35s"></div>
-          <div class="boil-bubble" style="left:195px;width:17px;height:17px;animation-duration:1.35s;animation-delay:.6s"></div>
-        </div>
+      <div class="after">
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+        <button id="next" class="primary" type="button" hidden>Next →</button>
       </div>
-      <div class="overlay-shrimp boiled">🦐</div>
-      <div class="flame f1 flame"></div>
-      <div class="flame f2 flame"></div>
-      <div class="flame f3 flame"></div>
-      <div class="burner"></div>
-    </div>
-    <div class="cooked-title">You're cooked!</div>
-    <p class="cooked-sub">Three wrong answers. Bubbelah has been <strong>boiled</strong>. Terrible for the shrimp. Great for the drama.</p>
-    <button id="continue" class="primary">Continue with a fresh Bubbelah</button>
-    <button id="restart" class="secondary">Restart game</button>
+    </section>
+
+    <section id="result" class="center" hidden>
+      <h2 id="resTitle" class="res-title"></h2>
+      <p id="resLine" class="res-line"></p>
+      <div class="res-stats">
+        <div><span>Score</span><b id="rScore">0</b></div>
+        <div><span>Best</span><b id="rBest">0</b></div>
+        <div><span>Correct</span><b id="rCorrect">0</b></div>
+      </div>
+      <div id="newBest" class="new-best" hidden>New best!</div>
+      <div><button id="again" class="primary big" type="button">Fresh shrimp</button></div>
+    </section>
   </div>
-</div>
+</main>
 
 <script>
-const Q = [
-["Which sovereign state has the greatest number of land borders with other countries?",["China","Russia","Brazil","DR Congo"],0,"China and Russia are tied at 14 land neighbors; by common counts both share the record. This question accepts China."],
-["Which two countries are separated by the Wakhan Corridor?",["Tajikistan & Pakistan","Uzbekistan & China","Iran & Tajikistan","Pakistan & Turkmenistan"],0,"Afghanistan's narrow Wakhan Corridor keeps Tajikistan and Pakistan from sharing a border."],
-["The exclave of Cabinda belongs to which country?",["Angola","Republic of the Congo","Gabon","DR Congo"],0,"Cabinda is an Angolan exclave on the Atlantic coast, separated from the rest of Angola by a strip of DR Congo."],
-["Which capital lies closest to the Equator?",["Quito","Kampala","Nairobi","Libreville"],0,"Quito sits just south of the Equator; the city center is roughly a quarter degree south."],
-["Which country contains the easternmost point of mainland Africa?",["Somalia","Kenya","Djibouti","Mozambique"],0,"Ras Hafun in Somalia is generally identified as mainland Africa's easternmost point."],
-["Which river flows through or along the borders of the greatest number of European countries?",["Danube","Rhine","Dnieper","Elbe"],0,"The Danube itself passes through or borders 10 countries."],
-["Which of these is NOT one of the countries bordering Lake Tanganyika?",["Rwanda","Burundi","Tanzania","Zambia"],0,"Lake Tanganyika borders Burundi, DR Congo, Tanzania, and Zambia — not Rwanda."],
-["Nakhchivan is an exclave of which country?",["Azerbaijan","Armenia","Georgia","Turkey"],0,"Nakhchivan is an autonomous exclave of Azerbaijan, separated from the rest of the country by Armenia."],
-["Which national capital is located on the Daugava River?",["Riga","Vilnius","Tallinn","Minsk"],0,"Riga, Latvia, sits on the Daugava near its mouth on the Gulf of Riga."],
-["The Caprivi Strip is a narrow extension of which country?",["Namibia","Botswana","Zambia","Angola"],0,"The Caprivi Strip is Namibia's narrow northeastern extension."],
-["Which country has coastlines on both the Caspian Sea and the Persian Gulf?",["Iran","Azerbaijan","Turkmenistan","Iraq"],0,"Iran reaches the Caspian in the north and the Persian Gulf/Gulf of Oman in the south."],
-["Which island is divided between Indonesia, Malaysia, and Brunei?",["Borneo","New Guinea","Timor","Sulawesi"],0,"Borneo is shared by Indonesia, Malaysia, and Brunei."],
-["Which African country is almost completely surrounded by Senegal?",["The Gambia","Guinea-Bissau","Lesotho","Eswatini"],0,"The Gambia follows the Gambia River and is surrounded by Senegal except for its Atlantic coast."],
-["Which country owns the Åland Islands?",["Finland","Sweden","Estonia","Denmark"],0,"The Åland Islands are an autonomous, demilitarized region of Finland."],
-["Which capital sits at the confluence of the Blue Nile and White Nile?",["Khartoum","Juba","Addis Ababa","Cairo"],0,"The two main Nile tributaries meet at Khartoum, Sudan."],
-["Which country has the world's southernmost national capital?",["New Zealand","Chile","Argentina","Australia"],0,"Wellington, New Zealand, is the southernmost capital of a sovereign state."],
-["The Fergana Valley is principally shared by which three countries?",["Uzbekistan, Kyrgyzstan, Tajikistan","Kazakhstan, Uzbekistan, Turkmenistan","Kyrgyzstan, China, Tajikistan","Afghanistan, Uzbekistan, Tajikistan"],0,"The densely populated Fergana Valley spans Uzbekistan, Kyrgyzstan, and Tajikistan."],
-["Which country has territory on the island of Hispaniola besides the Dominican Republic?",["Haiti","Cuba","Jamaica","Bahamas"],0,"Hispaniola is divided between Haiti and the Dominican Republic."],
-["Which strait separates the Indonesian islands of Java and Sumatra?",["Sunda Strait","Lombok Strait","Makassar Strait","Malacca Strait"],0,"The Sunda Strait lies between Java and Sumatra."],
-["Which country is home to the autonomous region of Gagauzia?",["Moldova","Romania","Ukraine","Bulgaria"],0,"Gagauzia is an autonomous territorial unit in southern Moldova."],
-["Which country surrounds the Spanish exclave of Llivia?",["France","Portugal","Andorra","Morocco"],0,"Llívia is Spanish territory entirely surrounded by France."],
-["Which major city straddles both Europe and Asia across the Bosporus?",["Istanbul","Baku","Tbilisi","Thessaloniki"],0,"Istanbul spans both shores of the Bosporus, placing it in both Europe and Asia."],
-["Which country contains the geographic region known as Transnistria?",["Moldova","Ukraine","Romania","Serbia"],0,"Transnistria is internationally recognized as part of Moldova."],
-["Which of these countries does NOT border the Mekong River?",["Myanmar","Thailand","Cambodia","Malaysia"],3,"Malaysia does not border the Mekong. The river runs through or along China, Myanmar, Laos, Thailand, Cambodia, and Vietnam."],
-["Which country has the shortest coastline on the Adriatic Sea?",["Slovenia","Bosnia and Herzegovina","Montenegro","Albania"],1,"Bosnia and Herzegovina has a tiny Adriatic coast around Neum."]
-];
-
-let order=[], i=0, score=0, streak=0, wrong=0, locked=false, gameStarted=false;
-const $=x=>document.getElementById(x);
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-
-function shrimpHappy(){
-  [740,980,1240].forEach((f,k)=>setTimeout(()=>tone(f,.075),k*70));
-  sparkleBurst(["✨","🫧","💖","🦐"]);
-}
-function shrimpOops(){
-  [430,330,245].forEach((f,k)=>setTimeout(()=>tone(f,.09),k*75));
-  sparkleBurst(["🫧","💧","😳"]);
-}
-function sparkleBurst(chars){
-  const r=$("shrimp").getBoundingClientRect();
-  for(let k=0;k<9;k++){
-    let s=document.createElement("span");s.className="sparkle";s.textContent=chars[k%chars.length];
-    s.style.left=(r.left+r.width/2)+"px";s.style.top=(r.top+r.height/2)+"px";
-    s.style.setProperty("--dx",((Math.random()-.5)*180)+"px");
-    s.style.setProperty("--dy",((-35-Math.random()*120))+"px");
-    document.body.appendChild(s);setTimeout(()=>s.remove(),850);
-  }
-}
-function updateHeat(){
-  document.querySelectorAll(".pan-dot").forEach((d,k)=>d.classList.toggle("hot",k<wrong));
-}
-function tone(f,d){
-  try{
-    let a=new (AudioContext||webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();
-    o.frequency.value=f;o.type="triangle";o.connect(g);g.connect(a.destination);
-    g.gain.setValueAtTime(.06,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);
-    o.start();o.stop(a.currentTime+d)
-  }catch(e){}
-}
-function boilSound(){
-  try{
-    let a=new (AudioContext||webkitAudioContext)(), n=a.createBufferSource(), b=a.createBuffer(1,a.sampleRate*1.25,a.sampleRate), d=b.getChannelData(0);
-    for(let j=0;j<d.length;j++) d[j]=(Math.random()*2-1)*(0.14*(1-j/d.length)+0.02*Math.sin(j/400));
-    n.buffer=b;
-    const hp=a.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=350;
-    n.connect(hp); hp.connect(a.destination); n.start();
-  }catch(e){}
-}
-
-function start(){
-  order=shuffle(Q);i=0;score=0;streak=0;wrong=0;
-  $("cook").classList.add("hidden");
-  $("shrimp").className="shrimp";
-  render();updateHeat()
-}
-function render(){
-  locked=false;let q=order[i];
-  $("score").textContent=score;$("streak").textContent=streak;$("lives").textContent="❤️".repeat(3-wrong)+"🩶".repeat(wrong);
-  $("num").textContent=i+1;$("total").textContent=order.length;$("progress").style.width=(i/order.length*100)+"%";
-  $("question").textContent=q[0];$("feedback").textContent="";$("next").classList.add("hidden");$("shrimp").className="shrimp";
-  let choices=q[1].map((x,n)=>({x,n})); choices=shuffle(choices);let box=$("answers");box.innerHTML="";
-  choices.forEach(c=>{let b=document.createElement("button");b.className="ans";b.textContent=c.x;b.onclick=()=>answer(b,c.n,q);box.appendChild(b)})
-}
-function answer(btn,n,q){
-  if(locked)return;locked=true;let good=n===q[2];
-  document.querySelectorAll(".ans").forEach(b=>{b.disabled=true;if(b.textContent===q[1][q[2]])b.classList.add("good")});
-  if(good){
-    score+=100+streak*20;streak++;$("shrimp").classList.add("correct");
-    $("feedback").textContent="Correct. Bubbelah remains raw and powerful. "+q[3];
-    shrimpHappy();
-  } else {
-    wrong++;streak=0;btn.classList.add("bad");$("shrimp").classList.add("wrong");
-    $("feedback").textContent="Incorrect. The water gets hotter. "+q[3];
-    shrimpOops();updateHeat();
-  }
-  $("score").textContent=score;$("streak").textContent=streak;$("lives").textContent="❤️".repeat(Math.max(0,3-wrong))+"🩶".repeat(Math.min(3,wrong));$("next").classList.remove("hidden");
-  if(wrong>=3)setTimeout(cook,700)
-}
-function next(){i++;if(i>=order.length){alert("Atlas conquered. Final score: "+score+". Bubbelah's reputation remains oceanic and elite.");start()}else render()}
-function cook(){
-  $("cook").classList.remove("hidden");
-  boilSound();
-}
-function fresh(){
-  wrong=0;$("cook").classList.add("hidden");updateHeat();next()
-}
-$("next").onclick=next;
-$("continue").onclick=fresh;
-$("restart").onclick=start;
-$("startGame").onclick=()=>{
-  gameStarted=true;
-  $("intro").classList.add("hidden");
-  start();
+/* Question bank.
+   Format: [question, [correct answer, wrong, wrong, wrong], fact shown after answering, group]
+   The FIRST option is always the right one; options are shuffled on screen.
+   group (optional): at most one question per group appears in a round, so near-duplicates don't stack up. */
+const BANK = {
+easy: [
+["What is the capital of Canada?",["Ottawa","Toronto","Vancouver","Montreal"],"Ottawa sits on the Ottawa River in Ontario. Toronto is bigger, but it isn't the capital.","capA"],
+["What is the capital of Australia?",["Canberra","Sydney","Melbourne","Perth"],"Canberra was purpose-built as a compromise between rivals Sydney and Melbourne.","capA"],
+["What is the capital of Brazil?",["Brasília","Rio de Janeiro","São Paulo","Salvador"],"Brasília was built from scratch and took over from Rio de Janeiro as capital in 1960.","capA"],
+["What is the capital of Turkey?",["Ankara","Istanbul","Izmir","Antalya"],"Ankara has been the capital since 1923. Istanbul is the biggest city, but not the capital.","turkey"],
+["Which major city straddles Europe and Asia across the Bosporus?",["Istanbul","Baku","Tbilisi","Thessaloniki"],"Istanbul spans both shores of the Bosporus.","turkey"],
+["Which is the largest ocean?",["Pacific","Atlantic","Indian","Arctic"],"The Pacific covers about a third of Earth's surface, more than all the land combined.","ocean"],
+["Which ocean lies between Africa and Australia?",["Indian","Pacific","Atlantic","Southern"],"The Indian Ocean stretches from East Africa to Western Australia.","ocean"],
+["The Panama Canal connects the Caribbean Sea with which ocean?",["Pacific","Indian","Arctic","Southern"],"The canal cuts across the Isthmus of Panama to reach the Pacific.","ocean"],
+["Which river flows through Cairo?",["Nile","Euphrates","Niger","Congo"],"Cairo sits on the Nile just before it fans out into its delta.","nile"],
+["Which country has the largest land area?",["Russia","Canada","China","United States"],"Russia covers about 17 million km², well ahead of second-place Canada."],
+["Which country is shaped like a boot?",["Italy","Greece","Portugal","Croatia"],"Italy's boot even has a heel (Apulia) and a toe (Calabria)."],
+["Which is the longest river in South America?",["Amazon","Paraná","Orinoco","Magdalena"],"The Amazon also carries more water than any other river on Earth."],
+["The Strait of Gibraltar separates Spain from which country?",["Morocco","Algeria","Tunisia","Portugal"],"Spain and Morocco face each other across the strait, where the Atlantic meets the Mediterranean.","strait"],
+["Which is the largest U.S. state by area?",["Alaska","Texas","California","Montana"],"Alaska is more than twice the size of Texas."],
+["In which country is Machu Picchu?",["Peru","Bolivia","Ecuador","Chile"],"Machu Picchu is a 15th-century Inca citadel high in Peru's Andes."],
+["Which is the smallest country in the world?",["Vatican City","Monaco","San Marino","Liechtenstein"],"Vatican City is smaller than many city parks, and it sits entirely inside Rome."],
+["Which of these countries is landlocked?",["Switzerland","Portugal","Denmark","Greece"],"Switzerland is surrounded by France, Germany, Austria, Liechtenstein, and Italy.","landlocked"],
+["Which river flows through Paris?",["Seine","Loire","Rhône","Thames"],"The Seine winds through Paris on its way to the English Channel."],
+["What is the largest hot desert in the world?",["Sahara","Arabian","Gobi","Kalahari"],"The Sahara is the largest hot desert. Antarctica, the largest desert overall, is a cold one."],
+["Mount Kilimanjaro is in which country?",["Tanzania","Kenya","Uganda","Ethiopia"],"Africa's highest peak rises in northern Tanzania, close to the Kenyan border."],
+["Besides the Dominican Republic, which country is on the island of Hispaniola?",["Haiti","Cuba","Jamaica","Bahamas"],"Hispaniola is divided between Haiti and the Dominican Republic."]
+],
+medium: [
+["China and which other country are tied for the most land neighbors (14 each)?",["Russia","Brazil","India","DR Congo"],"China and Russia each border 14 countries, the most of any nation."],
+["Which river flows through or along the borders of the most European countries?",["Danube","Rhine","Dnieper","Elbe"],"The Danube passes through or borders 10 countries, from Germany to Ukraine."],
+["Which capital sits where the Blue Nile meets the White Nile?",["Khartoum","Juba","Addis Ababa","Cairo"],"The two main Nile tributaries meet at Khartoum, Sudan.","nile"],
+["Which country has coastlines on both the Caspian Sea and the Persian Gulf?",["Iran","Azerbaijan","Turkmenistan","Iraq"],"Iran reaches the Caspian in the north and the Persian Gulf in the south."],
+["Which island is divided between Indonesia, Malaysia, and Brunei?",["Borneo","New Guinea","Timor","Sulawesi"],"Borneo is shared by Indonesia, Malaysia, and Brunei."],
+["Which African country is almost completely surrounded by Senegal?",["The Gambia","Guinea-Bissau","Lesotho","Eswatini"],"The Gambia follows the Gambia River and is surrounded by Senegal except for its Atlantic coast.","enclave"],
+["Which country is completely surrounded by South Africa?",["Lesotho","Eswatini","Botswana","Namibia"],"Lesotho sits entirely inside South Africa. Eswatini also borders Mozambique.","enclave"],
+["Which country owns the Åland Islands?",["Finland","Sweden","Estonia","Denmark"],"The Åland Islands are an autonomous, demilitarized, Swedish-speaking region of Finland."],
+["Which country has the world's southernmost national capital?",["New Zealand","Chile","Argentina","Australia"],"Wellington, New Zealand, is the southernmost capital of a sovereign state."],
+["Which of these countries does NOT touch the Mekong River?",["Malaysia","Thailand","Cambodia","Myanmar"],"The Mekong runs through or along China, Myanmar, Laos, Thailand, Cambodia, and Vietnam. Not Malaysia."],
+["Which mountain range runs north–south through Russia and traditionally divides Europe from Asia?",["Ural Mountains","Caucasus","Carpathians","Altai Mountains"],"The Urals stretch roughly 2,500 km from the Arctic coast down toward Kazakhstan."],
+["Which country has the largest population in Africa?",["Nigeria","Ethiopia","Egypt","DR Congo"],"Nigeria has well over 200 million people, the most in Africa."],
+["What is the capital of Switzerland?",["Bern","Zurich","Geneva","Basel"],"Bern is officially the \"federal city.\" Zurich is the largest city.","capB"],
+["What is the capital of Morocco?",["Rabat","Casablanca","Marrakesh","Fez"],"Rabat is the capital. Casablanca is the largest city.","capB"],
+["Timbuktu is in which country?",["Mali","Niger","Mauritania","Chad"],"Timbuktu sits near the Niger River on the southern edge of the Sahara, in Mali."],
+["Which is the deepest lake in the world?",["Lake Baikal","Lake Tanganyika","Lake Superior","Caspian Sea"],"Siberia's Lake Baikal is about 1.6 km deep and holds roughly a fifth of the world's unfrozen surface fresh water.","lake"],
+["Lake Titicaca is shared by Peru and which other country?",["Bolivia","Chile","Ecuador","Argentina"],"Lake Titicaca straddles the Peru–Bolivia border, about 3,800 m above sea level.","lake"],
+["Which country has the longest coastline?",["Canada","Russia","Indonesia","Australia"],"Tens of thousands of Arctic islands give Canada the longest coastline on Earth.","canada"],
+["Which two countries share the longest international border?",["Canada & United States","Russia & Kazakhstan","Chile & Argentina","China & Mongolia"],"The Canada–U.S. border runs about 8,900 km, including the stretch along Alaska.","canada"],
+["Which sea has no coastline at all?",["Sargasso Sea","Coral Sea","Caspian Sea","Dead Sea"],"The Sargasso Sea is bounded by ocean currents in the North Atlantic, not by land."],
+["The ancient city of Petra is in which country?",["Jordan","Egypt","Israel","Lebanon"],"Petra's rock-cut buildings are in southern Jordan."],
+["The Atacama Desert is mostly in which country?",["Chile","Peru","Argentina","Bolivia"],"The Atacama, one of the driest places on Earth, runs along northern Chile between the Pacific and the Andes."],
+["Which strait separates Asia from North America?",["Bering Strait","Davis Strait","Strait of Magellan","Hudson Strait"],"At its narrowest the Bering Strait is about 82 km wide, between Russia and Alaska.","strait"],
+["Which European capital sits on the Vltava River?",["Prague","Vienna","Budapest","Bratislava"],"The Vltava flows through Prague before joining the Elbe."]
+],
+hard: [
+["Which two countries are separated by the Wakhan Corridor?",["Tajikistan & Pakistan","Uzbekistan & China","Iran & Tajikistan","Pakistan & Turkmenistan"],"Afghanistan's narrow Wakhan Corridor keeps Tajikistan and Pakistan from sharing a border."],
+["The exclave of Cabinda belongs to which country?",["Angola","Republic of the Congo","Gabon","DR Congo"],"Cabinda is an Angolan exclave on the Atlantic coast, cut off from the rest of Angola by a strip of DR Congo."],
+["Which capital lies closest to the Equator?",["Quito","Kampala","Nairobi","Libreville"],"Quito sits only about 25 km south of the Equator. Kampala is a close second, just north of it."],
+["Which country contains the easternmost point of mainland Africa?",["Somalia","Kenya","Djibouti","Mozambique"],"Ras Hafun in Somalia is generally identified as mainland Africa's easternmost point."],
+["Which of these does NOT border Lake Tanganyika?",["Rwanda","Burundi","Tanzania","Zambia"],"Lake Tanganyika borders Burundi, DR Congo, Tanzania, and Zambia. Not Rwanda.","lake"],
+["Nakhchivan is an exclave of which country?",["Azerbaijan","Armenia","Georgia","Turkey"],"Nakhchivan is an autonomous exclave of Azerbaijan, separated from the rest of the country by Armenia."],
+["Which national capital sits on the Daugava River?",["Riga","Vilnius","Tallinn","Minsk"],"Riga, Latvia, sits on the Daugava near its mouth on the Gulf of Riga."],
+["The Caprivi Strip is a narrow extension of which country?",["Namibia","Botswana","Zambia","Angola"],"The Caprivi Strip is Namibia's narrow northeastern panhandle, now officially part of its Zambezi Region."],
+["The Fergana Valley is mainly shared by which three countries?",["Uzbekistan, Kyrgyzstan, Tajikistan","Kazakhstan, Uzbekistan, Turkmenistan","Kyrgyzstan, China, Tajikistan","Afghanistan, Uzbekistan, Tajikistan"],"The densely populated Fergana Valley spans Uzbekistan, Kyrgyzstan, and Tajikistan."],
+["Which strait separates the Indonesian islands of Java and Sumatra?",["Sunda Strait","Lombok Strait","Makassar Strait","Strait of Malacca"],"The Sunda Strait lies between Java and Sumatra.","strait"],
+["Which country is home to the autonomous region of Gagauzia?",["Moldova","Romania","Ukraine","Bulgaria"],"Gagauzia is an autonomous territorial unit in southern Moldova.","moldova"],
+["Transnistria is internationally recognized as part of which country?",["Moldova","Ukraine","Romania","Serbia"],"Transnistria is a breakaway region that is internationally recognized as part of Moldova.","moldova"],
+["Which country completely surrounds the Spanish exclave of Llívia?",["France","Portugal","Andorra","Morocco"],"Llívia is a pocket of Spain entirely surrounded by France."],
+["Which country has the shortest coastline on the Adriatic Sea?",["Bosnia and Herzegovina","Slovenia","Montenegro","Albania"],"Bosnia and Herzegovina has about 20 km of Adriatic coast, around the town of Neum. Slovenia has about 47 km."],
+["What is the official capital of Côte d'Ivoire?",["Yamoussoukro","Abidjan","Bouaké","Accra"],"Yamoussoukro became the official capital in 1983, though much of the government still works from Abidjan.","capB"],
+["What is the capital of Tanzania?",["Dodoma","Dar es Salaam","Arusha","Zanzibar City"],"Dodoma is the official capital. Dar es Salaam is the largest city and main port.","capB"],
+["The roadless Darién Gap lies on Panama's border with which country?",["Colombia","Costa Rica","Venezuela","Ecuador"],"The Darién Gap is the only break in the Pan-American Highway, between Panama and Colombia."],
+["Which country is one of only two in the world that are doubly landlocked?",["Uzbekistan","Kazakhstan","Mongolia","Bolivia"],"Uzbekistan and Liechtenstein are surrounded only by other landlocked countries.","landlocked"],
+["Which is the largest landlocked country?",["Kazakhstan","Mongolia","Chad","Niger"],"Kazakhstan covers about 2.7 million km², making it the ninth-largest country of any kind.","landlocked"],
+["Russia's Kaliningrad exclave borders Poland and which other country?",["Lithuania","Latvia","Belarus","Estonia"],"Kaliningrad sits on the Baltic coast, wedged between Poland and Lithuania."]
+]
 };
-// Prime the visible HUD without starting the question sequence yet.
-$("total").textContent=Q.length;
-$("question").textContent="Ready when you are.";
-$("answers").innerHTML="";
-$("feedback").textContent="Bubbelah is currently raw, calm, and geographically dangerous.";
-$("progress").style.width="0%";
-updateHeat();
+const ROUND = [["easy",3],["medium",3],["hard",4]];
+
+const GOOD   = ["Shrimply correct.","Nailed it.","Big brain, small shrimp.","Correct. Bubbelah is thriving.","Correct. Insufferably smart."];
+const COOLED = ["Phew. The pan cools down.","Correct. Crisis averted.","Saved it. Heat's back to low."];
+const MISS1  = ["Sizzle.","Ouch. The oil's warming up.","Nope. Things are heating up."];
+const MISS2  = "Hot hot hot. One more miss and Bubbelah's fried.";
+const FRIED  = ["Golden, crispy, and deeply disappointed in you.","Tempura'd in the prime of life.","Pairs nicely with a lemon wedge."];
+const MILESTONES = [5,10];
+const OIL = ["#f8cb5c","#f6b844","#ffe08a"];
+
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const stage = $("stage"), card = $("card"), shrimp = $("shrimp");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const store = {
+  get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } },
+  set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }
+};
+function shuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]] } return a }
+function mk(tag,attrs,parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e }
+
+/* ---------- sound ---------- */
+const Sound = (() => {
+  let ctx=null, master=null, sizz=null, buf=null, muted=store.get("bubbelah-muted")==="1";
+  const VOL=.8;
+  function makeBuf(sec){
+    const b=ctx.createBuffer(1,Math.floor(ctx.sampleRate*sec),ctx.sampleRate), d=b.getChannelData(0);
+    let c=0;
+    for(let i=0;i<d.length;i++){ if(Math.random()<.0009) c=1; c*=.985; d[i]=(Math.random()*2-1)*(.25+c)*.8 }
+    return b;
+  }
+  function init(){
+    if(!ctx){
+      try{
+        ctx=new (window.AudioContext||window.webkitAudioContext)();
+        master=ctx.createGain(); master.gain.value=muted?0:VOL; master.connect(ctx.destination);
+        buf=makeBuf(3);
+        const s=ctx.createBufferSource(); s.buffer=buf; s.loop=true;
+        const hp=ctx.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=2200;
+        const lp=ctx.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=9000;
+        sizz=ctx.createGain(); sizz.gain.value=0;
+        s.connect(hp); hp.connect(lp); lp.connect(sizz); sizz.connect(master); s.start();
+      }catch(e){ ctx=null; return }
+    }
+    if(ctx.state==="suspended") ctx.resume();
+  }
+  function env(g,t,vol,a,d){ g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+a); g.gain.exponentialRampToValueAtTime(.0001,t+a+d) }
+  function tone({f=440,to=null,dur=.15,type="sine",vol=.15,at=0,attack=.005,lp=null,vib=0}){
+    if(!ctx) return;
+    const t=ctx.currentTime+at, o=ctx.createOscillator(), g=ctx.createGain();
+    o.type=type; o.frequency.setValueAtTime(f,t); if(to) o.frequency.exponentialRampToValueAtTime(to,t+dur);
+    let out=o;
+    if(lp){ const fl=ctx.createBiquadFilter(); fl.type="lowpass"; fl.frequency.value=lp; o.connect(fl); out=fl }
+    if(vib){ const l=ctx.createOscillator(), lg=ctx.createGain(); l.frequency.value=6; lg.gain.value=vib; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t+attack+dur+.05) }
+    out.connect(g); g.connect(master); env(g,t,vol,attack,dur); o.start(t); o.stop(t+attack+dur+.05);
+  }
+  function noise({dur=.3,vol=.2,at=0,type="highpass",f=2000,to=null,q=.7,attack=.005}){
+    if(!ctx) return;
+    const t=ctx.currentTime+at, s=ctx.createBufferSource(), fl=ctx.createBiquadFilter(), g=ctx.createGain();
+    s.buffer=buf; s.loop=true; fl.type=type; fl.Q.value=q;
+    fl.frequency.setValueAtTime(f,t); if(to) fl.frequency.exponentialRampToValueAtTime(to,t+dur);
+    s.connect(fl); fl.connect(g); g.connect(master); env(g,t,vol,attack,dur);
+    s.start(t,Math.random()*2); s.stop(t+attack+dur+.05);
+  }
+  const SCALE=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51,1567.98];
+  return {
+    init,
+    get muted(){ return muted },
+    setMuted(m){ muted=m; store.set("bubbelah-muted",m?"1":"0"); if(ctx) master.gain.setTargetAtTime(m?0:VOL,ctx.currentTime,.03) },
+    suspend(h){ if(!ctx) return; h?ctx.suspend():ctx.resume() },
+    sizzle(level){ if(!ctx) return; const v={"1":.05,"2":.11,"3":.3}[level]||0; sizz.gain.setTargetAtTime(v,ctx.currentTime,.25) },
+    pop(){ tone({f:480,to:900,dur:.06,vol:.07}) },
+    squeak(){ tone({f:900,to:1600,dur:.07,vol:.09,type:"triangle"}); tone({f:1500,to:1050,dur:.09,vol:.08,type:"triangle",at:.07}) },
+    ignite(){ [0,.11,.22].forEach(a=>noise({dur:.025,vol:.3,at:a,f:3500})); noise({dur:.55,vol:.25,at:.3,type:"bandpass",f:260,to:1400,q:.9,attack:.08}) },
+    correct(streak){
+      tone({f:300,to:900,dur:.09,vol:.13});
+      const k=Math.min(Math.max(streak-1,0),6);
+      tone({f:SCALE[k],dur:.12,type:"triangle",vol:.12,at:.08});
+      tone({f:SCALE[k+2],dur:.22,type:"triangle",vol:.12,at:.17});
+      [.04,.2,.31].forEach(a=>tone({f:650+Math.random()*500,to:1700,dur:.05,vol:.05,at:a}));
+    },
+    milestone(){ [523.25,659.25,783.99,1046.5].forEach((f,k)=>tone({f,dur:.16,type:"triangle",vol:.1,at:.38+k*.08})) },
+    wrong(level){
+      noise({dur:.45+.2*level,vol:.2+.07*level,f:2400,attack:.01});
+      tone({f:300,to:190,dur:.16,type:"sawtooth",vol:.07,lp:900});
+      tone({f:240,to:140,dur:.3,type:"sawtooth",vol:.07,lp:800,at:.18});
+    },
+    boing(at=0){ tone({f:160,to:640,dur:.22,vol:.16,at,vib:30}) },
+    plop(at=0){ tone({f:900,to:110,dur:.16,vol:.22,at}); noise({dur:.2,vol:.2,at,type:"lowpass",f:900}) },
+    bigSizzle(at=0){ noise({dur:1.6,vol:.45,at,f:1800,attack:.04}) },
+    ding(at=0){ [[1568,.15],[2352,.05],[3136,.03]].forEach(([f,v])=>tone({f,dur:1.4,vol:v,at,attack:.003})) },
+    trombone(at=0){
+      let t=at;
+      [[392,.28],[370,.28],[349,.28],[330,.9]].forEach(([f,d],k)=>{ tone({f,dur:d,type:"sawtooth",vol:.08,at:t,lp:1100,attack:.03,vib:k===3?7:0}); t+=d+.05 });
+    },
+    fanfare(){
+      [523.25,659.25,783.99,1046.5].forEach((f,k)=>tone({f,dur:.14,type:"triangle",vol:.12,at:k*.11}));
+      [1046.5,1318.51,1567.98].forEach(f=>tone({f,dur:.9,type:"triangle",vol:.07,at:.46}));
+    }
+  };
+})();
+
+/* ---------- build the scene ---------- */
+(function buildScene(){
+  const fl=$("flames");
+  for(let j=0;j<7;j++){
+    const g=mk("g",{transform:`translate(${104+j*18.7} 181)`},fl);
+    const a=mk("g",{class:"fl"},g), b=mk("g",{class:"fk"},a);
+    mk("use",{href:"#flameP",class:"fo"},b);
+    mk("use",{href:"#flameP",class:"fi",transform:"translate(0 -1) scale(.55)"},b);
+  }
+  // Bubbelah: a U-shaped body soaking in the oil. Head on the right arm, tail fan out the left arm.
+  const CX=160, CY=122, R=34, T0=25, T1=-192, H={x:189,y:98,r:19};
+  const at=t=>{ const th=(T0+(T1-T0)*t)*Math.PI/180, c=Math.cos(th), s=Math.sin(th);
+    return {x:CX+R*c, y:CY-R*s, r:15-8.5*t, nx:c, ny:-s, tx:s, ty:c} };   // n = outward normal, t = toward tail
+  const f=n=>n.toFixed(1), out=[], inn=[];
+  for(let k=0;k<=40;k++){ const p=at(k/40); out.push([p.x+p.r*p.nx,p.y+p.r*p.ny]); inn.push([p.x-p.r*p.nx,p.y-p.r*p.ny]) }
+  const e=at(1), tip=[e.x+e.tx*e.r*1.1,e.y+e.ty*e.r*1.1];
+  const bodyD="M"+out.map(q=>q.map(f).join(" ")).join(" L")
+    +` Q${f(out[40][0]+e.tx*e.r)} ${f(out[40][1]+e.ty*e.r)} ${f(tip[0])} ${f(tip[1])}`
+    +` Q${f(inn[40][0]+e.tx*e.r)} ${f(inn[40][1]+e.ty*e.r)} ${f(inn[40][0])} ${f(inn[40][1])}`
+    +" L"+inn.slice().reverse().map(q=>q.map(f).join(" ")).join(" L")+" Z";
+
+  [[178,111,169,117],[178,117,169,124],[180,123,171,130]].forEach(([a,b,c,d])=>mk("line",{x1:a,y1:b,x2:c,y2:d,class:"leg"},$("legs")));
+
+  const bx=e.x+e.tx*3, by=e.y+e.ty*3, a0=Math.atan2(e.ty,e.tx)*180/Math.PI;
+  [-36,0,36].forEach(o=>{ const a=(a0+o)*Math.PI/180, x=bx+Math.cos(a)*7.5, y=by+Math.sin(a)*7.5;
+    mk("ellipse",{cx:f(x),cy:f(y),rx:o?7.5:9,ry:3.8,transform:`rotate(${f(a0+o)} ${f(x)} ${f(y)})`,class:"fanlobe"},$("fan")) });
+
+  for(let k=0;k<=22;k++){ const p=at(k/22); [1,-1].forEach(sg=>mk("circle",{cx:f(p.x+sg*(p.r+.4)*p.nx),cy:f(p.y+sg*(p.r+.4)*p.ny),r:3.2,class:"bump"},$("batter"))) }
+  for(let j=0;j<14;j++){ const a=j*Math.PI/7; mk("circle",{cx:f(H.x+Math.cos(a)*(H.r+.4)),cy:f(H.y+Math.sin(a)*(H.r+.4)),r:3.4,class:"bump"},$("batter")) }
+
+  const segs=$("segs");
+  mk("path",{d:bodyD,class:"seg"},segs);
+  for(let k=1;k<=7;k++){ const p=at(.1+k*.11), ix=p.x-p.r*p.nx, iy=p.y-p.r*p.ny, ox=p.x+p.r*p.nx, oy=p.y+p.r*p.ny;
+    mk("path",{d:`M${f(ix)} ${f(iy)} Q${f(p.x+p.tx*3.5)} ${f(p.y+p.ty*3.5)} ${f(ox)} ${f(oy)}`,class:"band"},segs) }
+  const hl=[]; for(let k=2;k<=32;k++){ const p=at(k/40); hl.push(f(p.x+p.r*.5*p.nx)+" "+f(p.y+p.r*.5*p.ny)) }
+  mk("path",{d:"M"+hl.join(" L"),class:"backshine"},segs);
+  mk("path",{d:"M202 89 L217 84 L205 95 Z",class:"seg"},segs);
+  mk("circle",{cx:H.x,cy:H.y,r:H.r,class:"seg",id:"head"},segs);
+  mk("circle",{cx:181,cy:88,r:4.5,class:"shine"},segs);
+
+  for(let k=0;k<26;k++){ const p=at(.04+Math.random()*.9), u=(Math.random()*2-1)*.6*p.r; mk("circle",{cx:f(p.x+u*p.nx),cy:f(p.y+u*p.ny),r:f(.8+Math.random()*.7)},$("crumbs")) }
+  for(let k=0;k<7;k++){ const a=Math.PI*(.6+Math.random()*.8), d=Math.random()*H.r*.7; mk("circle",{cx:f(H.x+Math.cos(a)*d),cy:f(H.y+Math.sin(a)*d),r:f(.8+Math.random()*.7)},$("crumbs")) }
+})();
+
+/* ---------- stage FX ---------- */
+function heatLevel(){ const h=stage.dataset.heat; return h==="off"?-1:+h }
+function bubbleLoop(){
+  const h=heatLevel(), rate=[700,260,95,28][h];
+  if(rate && !document.hidden){
+    spawnBubble(h);
+    if(h>=1 && Math.random()<[0,.08,.2,.45][h]) spawnSplat();
+  }
+  setTimeout(bubbleLoop, rate ? rate*(.6+Math.random()*.8) : 400);
+}
+function spawnBubble(h){
+  const x=160+(Math.random()*2-1)*74, dx=(x-160)/84, yr=11.5*Math.sqrt(Math.max(0,1-dx*dx)), y=131+(Math.random()*2-1)*yr*.8;
+  const c=mk("circle",{cx:x,cy:y,r:1.4+Math.random()*2+h*.4,class:"ob"},$("bubbles"));
+  c.animate([{transform:"scale(.2)",opacity:0},{transform:"scale(1)",opacity:.95,offset:.6},{transform:"scale(1.4)",opacity:0}],{duration:380+Math.random()*500}).onfinish=()=>c.remove();
+}
+function spawnSplat(){
+  const x=110+Math.random()*100, y=128, c=mk("circle",{cx:x,cy:y,r:1.2+Math.random()*1.4,class:"splat"},$("splats"));
+  const vx=(Math.random()*2-1)*18, vy=-(14+Math.random()*22), fr=[];
+  for(let s=0;s<=6;s++){ const t=s/6; fr.push({transform:`translate(${vx*t}px,${vy*t*2+40*t*t}px)`,opacity:t<.8?1:0}) }
+  c.animate(fr,{duration:520}).onfinish=()=>c.remove();
+}
+function svgPt(x,y){ const m=stage.getScreenCTM(); return {x:m.a*x+m.c*y+m.e, y:m.b*x+m.d*y+m.f} }
+function shrimpPt(fx=.6,fy=.3){ const r=$("head").getBoundingClientRect(); return {x:r.left+r.width*fx, y:r.top+r.height*fy} }
+
+function fly(node,x,y,{spread=150,up=150,gravity=300,dur=900,spin=180}={}){
+  node.classList.add("pt"); node.style.left=x+"px"; node.style.top=y+"px"; document.body.appendChild(node);
+  const vx=(Math.random()*2-1)*spread, vy=-up*(.55+Math.random()*.6), d=dur*(.8+Math.random()*.4), rot=(Math.random()*2-1)*spin, fr=[];
+  for(let s=0;s<=8;s++){ const t=s/8; fr.push({transform:`translate(-50%,-50%) translate(${vx*t}px,${vy*t+gravity*t*t}px) rotate(${rot*t}deg) scale(${t<.15?.4+t*4:1})`,opacity:t<.65?1:1-(t-.65)/.35}) }
+  node.animate(fr,{duration:d,easing:"linear"}).onfinish=()=>node.remove();
+}
+function emoji(x,y,{n=8,chars=["✨"],...o}={}){
+  if(reduced) n=Math.ceil(n/3);
+  for(let k=0;k<n;k++){ const s=document.createElement("span"); s.textContent=chars[k%chars.length]; s.style.fontSize=(15+Math.random()*10)+"px"; fly(s,x,y,o) }
+}
+function dots(x,y,{n=10,colors=OIL,size=8,...o}={}){
+  if(reduced) n=Math.ceil(n/3);
+  for(let k=0;k<n;k++){ const s=document.createElement("span"), z=size*(.5+Math.random()*.9); s.className="dot"; s.style.width=s.style.height=z+"px"; s.style.background=colors[k%colors.length]; fly(s,x,y,o) }
+}
+function floatText(x,y,text){
+  const s=document.createElement("span"); s.className="pt floaty"; s.textContent=text; s.style.left=x+"px"; s.style.top=y+"px"; document.body.appendChild(s);
+  s.animate([{transform:"translate(-50%,-50%) scale(.6)",opacity:0},{transform:"translate(-50%,-90%) scale(1.1)",opacity:1,offset:.25},{transform:"translate(-50%,-260%) scale(1)",opacity:0}],{duration:1000,easing:"ease-out"}).onfinish=()=>s.remove();
+}
+function rain(chars,n=36){
+  if(reduced) n=10;
+  for(let k=0;k<n;k++){
+    const s=document.createElement("span"); s.className="pt"; s.textContent=chars[k%chars.length]; s.style.fontSize=(16+Math.random()*14)+"px";
+    s.style.left=(Math.random()*100)+"vw"; s.style.top="-30px"; document.body.appendChild(s);
+    const drift=(Math.random()*2-1)*80, spin=(Math.random()*2-1)*360;
+    s.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${drift}px,110vh) rotate(${spin}deg)`,opacity:1}],{duration:1800+Math.random()*1600,delay:Math.random()*700,easing:"cubic-bezier(.3,.1,.6,1)",fill:"backwards"}).onfinish=()=>s.remove();
+  }
+}
+function shake(node,amp=6){
+  if(reduced) return;
+  node.animate([{transform:"none"},{transform:`translateX(${-amp}px)`},{transform:`translateX(${amp*.8}px)`},{transform:`translateX(${-amp*.5}px)`},{transform:`translateX(${amp*.3}px)`},{transform:"none"}],{duration:360});
+}
+function pulse(node){ node.animate([{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],{duration:320,easing:"ease-out"}) }
+
+/* shrimp moves */
+const mover=$("shrimpMove");
+function flip(){
+  if(reduced) return;
+  mover.animate([
+    {transform:"none"},
+    {transform:"translateY(3px) scale(1.08,.9)",offset:.12},
+    {transform:"translateY(-46px) rotate(-180deg)",offset:.5},
+    {transform:"translateY(0) rotate(-360deg)",offset:.85},
+    {transform:"translateY(2px) scale(1.1,.88) rotate(-360deg)",offset:.92},
+    {transform:"rotate(-360deg)"}
+  ],{duration:760,easing:"ease-out"});
+}
+function hop(h=14){
+  if(reduced) return;
+  mover.animate([
+    {transform:"none"},{transform:`translateY(${-h}px) rotate(8deg)`,offset:.3},
+    {transform:"translateY(0) rotate(-4deg)",offset:.6},{transform:"translateX(-2px)",offset:.75},
+    {transform:"translateX(2px)",offset:.88},{transform:"none"}
+  ],{duration:480,easing:"ease-out"});
+}
+
+/* ---------- game state ---------- */
+const state={order:[],i:0,score:0,streak:0,heat:0,correct:0,phase:"intro",locked:false};
+let faceTimer=null;
+
+function setFace(f){ [...shrimp.classList].forEach(c=>c.startsWith("face-")&&shrimp.classList.remove(c)); shrimp.classList.add("face-"+f) }
+function baseFace(){ return ["calm","warm","hot","hot"][state.heat] }
+function react(f,ms){ setFace(f); clearTimeout(faceTimer); faceTimer=setTimeout(()=>{ if(state.phase==="play") setFace(baseFace()) },ms) }
+function setStove(h){ stage.dataset.heat=String(h); Sound.sizzle(h) }
+function setHeat(h){ state.heat=h; setStove(h); updateHud() }
+function updateHud(){
+  $("streak").textContent=state.streak;
+  $("streakChip").hidden=state.streak<2;
+  $("heatChip").querySelectorAll("i").forEach((d,k)=>d.classList.toggle("on",k<state.heat));
+  $("heatChip").classList.toggle("h2",state.heat>=2);
+}
+function tweenScore(from,to){
+  const t0=performance.now(), el=$("score");
+  const step=t=>{ const p=Math.min(1,(t-t0)/450); el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3))).toLocaleString(); if(p<1) requestAnimationFrame(step) };
+  requestAnimationFrame(step);
+}
+function getBest(){ return +(store.get("bubbelah-best")||0) }
+function showSection(id){ ["intro","play","result"].forEach(s=>$(s).hidden=s!==id); card.dataset.phase=id }
+
+function resetShrimp(dropIn){
+  mover.getAnimations().forEach(a=>a.cancel());
+  $("shades").getAnimations().forEach(a=>a.cancel());
+  shrimp.classList.add("snap"); shrimp.classList.remove("fried"); stage.classList.remove("steamy");
+  setFace("calm"); shrimp.getBoundingClientRect();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>shrimp.classList.remove("snap")));
+  if(dropIn && !reduced){
+    mover.animate([
+      {transform:"translateY(-110px)",opacity:0},{transform:"translateY(-110px)",opacity:1,offset:.1},
+      {transform:"translateY(6px) scale(1.1,.88)",offset:.62},{transform:"translateY(-7px)",offset:.82},{transform:"none"}
+    ],{duration:720,easing:"ease-in"});
+    Sound.plop(.42);
+    setTimeout(()=>{ const p=svgPt(160,128); dots(p.x,p.y,{n:10,spread:110,up:120,gravity:420,dur:700}) },440);
+  }
+}
+
+/* Build a round: 3 easy, 3 medium, 4 hard, in that order. Questions you haven't seen yet
+   come first; once a tier runs dry it reshuffles. No two questions from the same group. */
+function pickRound(){
+  let seen; try{ seen=new Set(JSON.parse(store.get("bubbelah-seen")||"[]")) }catch(e){ seen=new Set() }
+  const groups=new Set(), round=[];
+  ROUND.forEach(([tier,n])=>{
+    const pool=BANK[tier], fresh=shuffle(pool.filter(q=>!seen.has(q[0]))), stale=shuffle(pool.filter(q=>seen.has(q[0])));
+    const picks=[];
+    for(const q of [...fresh,...stale]){ if(picks.length===n) break; if(q[3]&&groups.has(q[3])) continue; picks.push(q); if(q[3]) groups.add(q[3]) }
+    for(const q of [...fresh,...stale]){ if(picks.length===n) break; if(!picks.includes(q)) picks.push(q) }
+    if(fresh.length<=n) pool.forEach(q=>seen.delete(q[0]));
+    picks.forEach(q=>seen.add(q[0]));
+    round.push(...picks);
+  });
+  store.set("bubbelah-seen",JSON.stringify([...seen]));
+  return round;
+}
+
+function startGame(){
+  Sound.init(); Sound.ignite(); Sound.pop();
+  const replay=state.phase!=="intro";
+  Object.assign(state,{order:pickRound(),i:0,score:0,streak:0,heat:0,correct:0,phase:"play",locked:false});
+  $("score").textContent="0";
+  resetShrimp(replay);
+  setStove("off"); updateHud();
+  setTimeout(()=>setHeat(0),320);
+  showSection("play");
+  render();
+}
+
+function render(){
+  const q=state.order[state.i], n=state.order.length;
+  state.locked=false;
+  $("count").textContent=`${state.i+1} / ${n}`;
+  $("bar").style.width=(state.i/n*100)+"%";
+  $("question").textContent=q[0];
+  const box=$("answers"); box.innerHTML="";
+  shuffle(q[1].map((t,idx)=>({t,idx}))).forEach((c,k)=>{
+    const b=document.createElement("button"); b.type="button"; b.className="ans"; b.dataset.n=c.idx;
+    b.innerHTML=`<span class="k">${k+1}</span><span class="t"></span>`; b.querySelector(".t").textContent=c.t;
+    b.onclick=()=>answer(b); box.appendChild(b);
+  });
+  $("feedback").innerHTML=""; $("feedback").className="feedback"; $("next").hidden=true;
+  [$("question"),...box.children].forEach((e,k)=>e.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:260,delay:k*45,easing:"ease-out",fill:"backwards"}));
+}
+
+function answer(btn){
+  if(state.locked||state.phase!=="play") return;
+  state.locked=true;
+  const q=state.order[state.i], good=+btn.dataset.n===0, n=state.order.length;
+  [...$("answers").children].forEach(b=>{ b.disabled=true; if(+b.dataset.n===0) b.classList.add("good"); else if(b!==btn) b.classList.add("dim") });
+  $("bar").style.width=((state.i+1)/n*100)+"%";
+  let quip;
+  if(good){
+    const gained=100+state.streak*20, before=state.score, cooled=state.heat>0;
+    state.score+=gained; state.streak++; state.correct++;
+    setHeat(0);
+    const milestone=MILESTONES.includes(state.streak);
+    quip = milestone ? `${state.streak} in a row!` : cooled ? pick(COOLED) : pick(GOOD);
+    tweenScore(before,state.score); pulse($("scoreChip")); if(state.streak>=2) pulse($("streakChip"));
+    react("happy",900); flip(); Sound.correct(state.streak);
+    const p=shrimpPt(.62,.25);
+    emoji(p.x,p.y,{n:milestone?16:8,chars:milestone?["🌟","✨","🫧","💖"]:["✨","🫧","💖"],spread:120,up:170,gravity:260});
+    floatText(p.x,p.y-20,"+"+gained);
+    if(milestone) Sound.milestone();
+  } else {
+    btn.classList.add("bad"); btn.animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(5px)"},{transform:"translateX(-3px)"},{transform:"none"}],{duration:320});
+    state.streak=0;
+    $("feedback").className="feedback miss";
+    if(state.heat+1>=3){ quip="Fried."; fry() }
+    else {
+      setHeat(state.heat+1);
+      quip = state.heat===1 ? pick(MISS1) : MISS2;
+      react("ouch",750); hop(); Sound.wrong(state.heat);
+      const p=svgPt(160,128); dots(p.x,p.y,{n:8+state.heat*6,spread:120+state.heat*40,up:130+state.heat*40,gravity:420,dur:800});
+      const s=shrimpPt(.3,.2); emoji(s.x,s.y,{n:2,chars:["💦"],spread:60,up:80,gravity:200});
+      shake($("stageWrap"),3+state.heat*2);
+    }
+  }
+  updateHud();
+  $("feedback").innerHTML="<b></b> <span></span>";
+  $("feedback").querySelector("b").textContent=quip;
+  $("feedback").querySelector("span").textContent=q[2];
+  if(state.phase==="play"){
+    const nb=$("next"); nb.textContent = state.i+1>=n ? "Finish →" : "Next →"; nb.hidden=false; nb.focus({preventScroll:true});
+  }
+}
+
+function fry(){
+  state.phase="frying"; state.heat=3; updateHud(); setStove(3); setFace("ouch");
+  Sound.wrong(3); Sound.boing(.35);
+  shake(card,7);
+  mover.animate([
+    {transform:"none",easing:"ease-out"},{transform:"translateY(-46px) rotate(14deg)",offset:.4,easing:"ease-in"},
+    {transform:"translateY(9px) rotate(-3deg) scale(1.07,.9)",offset:.8},{transform:"translateY(7px) rotate(-2deg)"}
+  ],{duration:reduced?1:850,delay:350,fill:"forwards"});
+  setTimeout(()=>{
+    Sound.plop(); Sound.bigSizzle(.03);
+    shrimp.classList.add("fried"); setFace("fried"); stage.classList.add("steamy");
+    const p=svgPt(160,128); dots(p.x,p.y,{n:28,spread:230,up:250,gravity:540,dur:1000});
+    shake($("stageWrap"),7);
+  },1050);
+  setTimeout(()=>{
+    setStove("off"); Sound.ding();
+    mover.animate([{transform:"translateY(7px) rotate(-2deg)"},{transform:"translateY(-16px) rotate(2deg)",offset:.5},{transform:"translateY(-1px)"}],{duration:500,easing:"ease-out",fill:"forwards"});
+    const p=shrimpPt(.55,.3); emoji(p.x,p.y,{n:6,chars:["✨","🍋","✨"],spread:110,up:150,gravity:240});
+  },2500);
+  setTimeout(()=>{
+    Sound.trombone(.1);
+    state.phase="fried";
+    const nb=$("next"); nb.textContent="See the damage →"; nb.hidden=false; nb.focus({preventScroll:true});
+  },3000);
+}
+
+function win(){
+  state.phase="won"; setStove("off"); setFace("cool");
+  $("shades").animate([{transform:"translateY(-28px)",opacity:0},{transform:"translateY(2px)",opacity:1,offset:.7},{transform:"none",opacity:1}],{duration:650,easing:"ease-out"});
+  flip(); setTimeout(flip,850);
+  Sound.fanfare(); rain(["🦐","🌍","✨","🎉","🫧"]);
+  showResult("won");
+}
+
+function showResult(kind){
+  const best=getBest(), isBest=state.score>best;
+  if(isBest) store.set("bubbelah-best",state.score);
+  const perfect=state.correct===state.order.length;
+  $("resTitle").textContent = kind!=="won" ? "Bubbelah got fried." : perfect ? "Atlas conquered." : "Survived the pan.";
+  $("resLine").textContent  = kind!=="won" ? pick(FRIED) : perfect ? "A perfect round. Bubbelah is insufferable now." : "Raw, alive, and ready for another round.";
+  $("rScore").textContent=state.score.toLocaleString();
+  $("rBest").textContent=Math.max(best,state.score).toLocaleString();
+  $("rCorrect").textContent=`${state.correct}/${state.order.length}`;
+  $("newBest").hidden=!isBest;
+  $("again").textContent = kind==="won" ? "New round" : "Fresh shrimp 🦐";
+  state.phase="result";
+  showSection("result");
+  [...$("result").children].forEach((e,k)=>e.animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:300,delay:k*70,easing:"ease-out",fill:"backwards"}));
+  $("again").focus({preventScroll:true});
+}
+
+function next(){
+  if($("next").hidden) return;
+  Sound.pop();
+  if(state.phase==="fried"){ showResult("fried"); return }
+  if(state.phase!=="play") return;
+  state.i++;
+  if(state.i>=state.order.length) win(); else render();
+}
+
+function poke(){
+  if(!["intro","play","result"].includes(state.phase) || shrimp.classList.contains("fried")) return;
+  Sound.init(); Sound.squeak();
+  if(state.phase==="play") react("happy",600); else { setFace("happy"); setTimeout(()=>setFace("calm"),600) }
+  hop(18);
+  const p=shrimpPt(.6,.15); emoji(p.x,p.y,{n:3,chars:["💕","🫧"],spread:60,up:110,gravity:160});
+}
+
+/* ---------- wiring ---------- */
+$("startBtn").onclick=startGame;
+$("again").onclick=startGame;
+$("next").onclick=next;
+shrimp.addEventListener("click",poke);
+$("mute").onclick=()=>{
+  Sound.init(); Sound.setMuted(!Sound.muted);
+  $("mute").textContent=Sound.muted?"🔇":"🔊";
+  $("mute").setAttribute("aria-pressed",String(Sound.muted));
+  $("mute").setAttribute("aria-label",Sound.muted?"Unmute sound":"Mute sound");
+};
+document.addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  if(state.phase==="play" && !state.locked && /^[1-4]$/.test(e.key)){ const b=$("answers").children[+e.key-1]; if(b) b.click(); return }
+  if(e.key==="Enter" && e.target.tagName!=="BUTTON"){
+    if(card.dataset.phase==="intro") $("startBtn").click();
+    else if(!$("next").hidden) next();
+    else if(state.phase==="result") $("again").click();
+  }
+});
+document.addEventListener("visibilitychange",()=>Sound.suspend(document.hidden));
+
+if(Sound.muted){ $("mute").textContent="🔇"; $("mute").setAttribute("aria-pressed","true"); $("mute").setAttribute("aria-label","Unmute sound") }
+if(getBest()>0){ $("bestIntro").textContent="Best: "+getBest().toLocaleString(); $("bestIntro").hidden=false }
+bubbleLoop();
 </script>
 </body>
 </html>
-
