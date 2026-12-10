@@ -230,7 +230,7 @@ h1{margin:6px 0 0;font-size:clamp(34px,7vw,54px);letter-spacing:-2px;line-height
       <div class="hud-right">
         <div class="chip" id="scoreChip"><span class="lbl">Score</span><b id="score">0</b></div>
         <div class="chip streak" id="streakChip" hidden><span class="lbl">Streak</span><b>×<span id="streak">0</span></b></div>
-        <div class="chip heat" id="heatChip" title="Misses in a row"><span class="lbl">Heat</span><i></i><i></i><i></i></div>
+        <div class="chip heat" id="heatChip" title="Misses"><span class="lbl">Heat</span><i></i><i></i><i></i></div>
         <button class="icon-btn" id="mute" type="button" aria-label="Mute sound" aria-pressed="false">🔊</button>
       </div>
     </header>
@@ -312,7 +312,7 @@ h1{margin:6px 0 0;font-size:clamp(34px,7vw,54px);letter-spacing:-2px;line-height
     <section id="intro" class="center">
       <h1>Bubbelah Shrimp</h1>
       <p class="tag">10 questions · Easy to hard</p>
-      <p class="rule">Miss three in a row and Bubbelah gets fried. Get one right and the pan cools down.</p>
+      <p class="rule">Every miss turns up the heat. Miss three and Bubbelah gets fried.</p>
       <button id="startBtn" class="primary big" type="button">Turn on the stove 🔥</button>
       <p id="bestIntro" class="best-line" hidden></p>
     </section>
@@ -422,7 +422,7 @@ hard: [
 const ROUND = [["easy",3],["medium",3],["hard",4]];
 
 const GOOD   = ["Shrimply correct.","Nailed it.","Big brain, small shrimp.","Correct. Bubbelah is thriving.","Correct. Insufferably smart."];
-const COOLED = ["Phew. The pan cools down.","Correct. Crisis averted.","Saved it. Heat's back to low."];
+const STILL_HOT = ["Correct. The oil's still hot, though.","Correct. Careful, one miss left."];
 const MISS1  = ["Sizzle.","Ouch. The oil's warming up.","Nope. Things are heating up."];
 const MISS2  = "Hot hot hot. One more miss and Bubbelah's fried.";
 const FRIED  = ["Golden, crispy, and deeply disappointed in you.","Tempura'd in the prime of life.","Pairs nicely with a lemon wedge."];
@@ -709,7 +709,7 @@ function startGame(){
   $("score").textContent="0";
   resetShrimp(replay);
   setStove("off"); updateHud();
-  setTimeout(()=>setHeat(0),320);
+  setTimeout(()=>{ if(state.phase==="play" && state.heat===0) setStove(0) },320);
   showSection("play");
   render();
 }
@@ -738,11 +738,10 @@ function answer(btn){
   $("bar").style.width=((state.i+1)/n*100)+"%";
   let quip;
   if(good){
-    const gained=100+state.streak*20, before=state.score, cooled=state.heat>0;
+    const gained=100+state.streak*20, before=state.score;
     state.score+=gained; state.streak++; state.correct++;
-    setHeat(0);
     const milestone=MILESTONES.includes(state.streak);
-    quip = milestone ? `${state.streak} in a row!` : cooled ? pick(COOLED) : pick(GOOD);
+    quip = milestone ? `${state.streak} in a row!` : state.heat>=2 ? pick(STILL_HOT) : pick(GOOD);
     tweenScore(before,state.score); pulse($("scoreChip")); if(state.streak>=2) pulse($("streakChip"));
     react("happy",900); flip(); Sound.correct(state.streak);
     const p=shrimpPt(.62,.25);
