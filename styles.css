@@ -88,6 +88,9 @@ h2 {
 .hero-text { padding: 72px 56px 72px var(--gutter); align-self: center; }
 .hero h1 { font-size: clamp(30px, 3.5vw, 46px); line-height: 1.16; margin: 0 0 22px; }
 .hero p.lede { margin: 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; max-width: 36em; }
+.hero a, .hero a:hover { color: #fff; }
+.hero .back-link { display: inline-block; margin-bottom: 18px; }
+.hero .back-link + h1 { margin-top: 0; }
 .hero .intro { font: 500 clamp(21px, 1.95vw, 26px)/1.5 var(--font); letter-spacing: 0; margin: 0; max-width: 23em; text-wrap: pretty; }
 .hero .intro + .intro { margin-top: 0.8em; }
 .hero-photo { margin: 0; width: 100%; height: 100%; min-height: 440px; max-height: 460px; object-fit: cover; object-position: 50% 20%; position: relative; }
@@ -247,6 +250,11 @@ details.archive .archive-intro { max-width: 62ch; margin: 12px 0 20px; }
 .bb-body li { margin: 5px 0; }
 .bb-body img { margin: 16px 0 6px; }
 .bb-body .cite { font-size: 14.5px; color: var(--stone); }
+
+.chart { margin: 40px 0 48px; }
+.chart img { display: block; width: 100%; }
+.chart figcaption { margin-top: 10px; font-size: 16px; }
+.chart .cite { display: block; margin-top: 4px; font-size: 14.5px; color: var(--stone); }
 
 /* ---------- press list ---------- */
 .press-list a { font-weight: 600; }
