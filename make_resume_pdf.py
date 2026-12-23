@@ -38,7 +38,7 @@ y -= 16
 # summary
 c.setFillColor(STONE)
 c.setFont("Helvetica", 9.2)
-c.drawString(M, y, "Operator and growth leader with a data science background. Open to helping early stage companies with acquisition.")
+c.drawString(M, y, "Operator and growth leader with a data science background. Open to helping early stage companies with customer acquisition.")
 y -= 22
 
 def section(title, yy):

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects — John LaGue</title>
+<title>Projects: John LaGue</title>
 <meta name="description" content="Recent projects by John LaGue, plus an archive of data science, machine learning, and visualization work.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400..800;1,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@500..700&family=Libre+Franklin:ital,wght@0,400..800;1,400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -20,7 +20,7 @@
     </a>
     <div class="nav-links">
       <a href="index.html#experience">Experience</a>
-      <a href="projects.html">Projects</a>
+      <a class="active" href="projects.html">Projects</a>
       <a href="personal.html">Personal</a>
     </div>
   </div>
@@ -29,77 +29,84 @@
 <main>
 <section class="block">
   <div class="wrap">
-    <h2>Projects &amp; case studies</h2>
+    <h1>Projects &amp; case studies</h1>
     <p class="section-intro">What I'm working on now, plus an archive of data science work from school, hackathons, and interview take-homes.</p>
 
     <h3 class="group-title">Recent</h3>
     <div class="work-grid">
 
       <div class="card">
-        <span class="tick">Advisor · Reserve studies</span>
+        <span class="tick">Reserve studies</span>
         <h3><a href="https://ironcityreserves.com">Iron City Reserves</a></h3>
-        <p>An early-stage company in the reserve study industry (long-term capital planning for HOAs and condo associations). I'm an investor and advisor.</p>
-        <div class="result">Investor &amp; advisor since Sept 2026</div>
+        <p>An early-stage company in the reserve study industry (long-term capital planning for HOAs and condo associations).</p>
+        <div class="result">Owner since Sept 2026</div>
       </div>
 
       <div class="card">
-        <span class="tick">Live · Daily game</span>
+        <span class="tick">Daily game</span>
         <h3><a href="https://picturepun.com">PicturePun</a></h3>
-        <p>A daily visual wordplay game. Each AI-generated image is a play-on-words — a phrase, idiom, famous person, or thing — and you get one guess, a hint, and a shareable result. Includes an archive of past puns.</p>
+        <p>A daily visual wordplay game. Each AI-generated image is a play on words (a phrase, idiom, famous person, or thing), and you get one guess, a hint, and a shareable result. Includes an archive of past puns.</p>
         <div class="result">Live at picturepun.com, new puzzle every day</div>
       </div>
 
       <div class="card">
-        <span class="tick">Live · Personal tool</span>
+        <span class="tick">Personal tool</span>
         <h3><a href="https://deweydog.com">Dewey Tracker</a></h3>
-        <p>A single-page tracker for our dog Dewey: meals, walks, poop count, medications, active treatments, and an all-important insolence meter that ranges from "angel baby" upward.</p>
+        <p>A single-page tracker for our dog Dewey: meals, walks, poop count, medications, active treatments, and an insolence meter that ranges from "angel baby" upward.</p>
         <div class="result">Live at deweydog.com, used daily</div>
+      </div>
+
+      <div class="card">
+        <span class="tick">Simulation</span>
+        <h3><a href="bathroom-door.html">The bathroom door problem</a></h3>
+        <p>Anytime I go to the Cheesecake Factory, I end up encountering someone at the bathroom door at the same moment I am entering. This is a Monte Carlo simulation of how often two restaurant diners reach for the bathroom door at the exact same moment.</p>
+        <div class="result">Live at johnlague.com/bathroom-door</div>
       </div>
 
     </div>
 
     <details class="archive" id="archive">
       <summary><h3 class="group-title">Archive</h3><span class="count">8 projects</span></summary>
-      <p class="archive-intro">Data science work from school, hackathons, and interview take-homes. Older, but each one drove a real result.</p>
+      <p class="archive-intro">Data science work from school, hackathons, and interview take-homes.</p>
       <div class="work-grid">
 
       <div class="card">
-        <span class="tick">Machine learning · R · Python</span>
+        <span class="tick">Machine learning, R, Python</span>
         <h3><a href="https://docs.google.com/presentation/d/16RVb31mAPiwDYtUNrYCGhXxWslKI_cLqxbhrrI8S1pM/edit#slide=id.g21c612c314_0_0">Predicting room switches for USF Housing</a></h3>
-        <p>Random forests, SVM, and logistic regression to flag which freshman roommate pairings would end in conflict — before they happened.</p>
-        <div class="result">90% prediction accuracy · ~$100K saved per year on conflict-driven churn</div>
+        <p>Random forests, SVM, and logistic regression to flag which freshman roommate pairings would end in conflict before they happened.</p>
+        <div class="result">90% prediction accuracy, ~$100K saved per year on conflict-driven churn</div>
       </div>
 
       <div class="card">
-        <span class="tick">Interview case study · Tableau · R · d3</span>
+        <span class="tick">Interview case study, Tableau, R, d3</span>
         <h3><a href="https://www.johnlague.com/pages/verticalsolutions/">Vertical Solutions: climbing-wall construction analytics</a></h3>
-        <p>Interactive dashboards and predictive models over labor and build-status data for a climbing-wall construction company — resource timelines, foreman performance, and delay analysis.</p>
+        <p>Interactive dashboards and predictive models over labor and build-status data for a climbing-wall construction company: resource timelines, foreman performance, and delay analysis.</p>
         <div class="result">Predicted material requests &amp; noteworthy performances with &gt;90% accuracy</div>
       </div>
 
       <div class="card">
-        <span class="tick">Public sector · k-means · Google Maps API</span>
+        <span class="tick">Public sector, k-means, Google Maps API</span>
         <h3>LA County Elections: optimizing ballot collection</h3>
         <p>Optimized the assignment of polling centers to check-in centers, minimizing travel distance and time for ballot collection across Los Angeles.</p>
         <div class="result">Up to 12% faster ballot collection in the 2018 primary elections</div>
       </div>
 
       <div class="card">
-        <span class="tick">Data viz · d3 · Tableau</span>
+        <span class="tick">Data viz, d3, Tableau</span>
         <h3><a href="https://usf-cs360-2017.github.io/project-jalague/">Visualizing the IMDB</a></h3>
         <p>Interactive exploration of the factors that move a movie's gross earnings, built with d3, Tableau, and a lot of data wrangling.</p>
         <div class="result">Full interactive visualization site</div>
       </div>
 
       <div class="card">
-        <span class="tick">Sports analytics · R</span>
+        <span class="tick">Sports analytics, R</span>
         <h3>USF Men's Basketball: optimal lineups</h3>
         <p>Analyzed play-by-play data to determine the best five-man lineup at any given moment of a game.</p>
         <div class="result">Lineup recommendations delivered to the coaching staff</div>
       </div>
 
       <div class="card">
-        <span class="tick">Regression · R</span>
+        <span class="tick">Regression, R</span>
         <h3><a href="blog/predicting-utilities.html">Predicting my brother's gas bill</a></h3>
         <p>Modeled years of meticulous household utility records to predict monthly gas usage from average temperature alone.</p>
         <div class="result">Median cost prediction error of ~$6.50</div>
@@ -109,14 +116,13 @@
         <span class="tick">Hackathon</span>
         <h3>Predicting NFL game scores</h3>
         <p>The Kaggle NFL challenge plus lessons from a Data Institute hackathon run. Write-up coming to the <a href="blog/index.html">blog</a>.</p>
-        <div class="result">2nd place — Data Institute Data Science Hackathon, 2017</div>
+        <div class="result">2nd place, Data Institute Data Science Hackathon, 2017</div>
       </div>
 
       <div class="card">
-        <span class="tick">Side project · Java</span>
+        <span class="tick">Java</span>
         <h3><a href="https://github.com/jalague/Projects/tree/master/Personal/Game">Chugg</a></h3>
         <p>A Java desktop drinking game built to be played with a large group of people.</p>
-        <div class="result">Shipped, played, enjoyed</div>
       </div>
 
       </div>
@@ -134,7 +140,7 @@
     <div>
       <strong class="foot-title">Get in touch.</strong><br>
       <a href="mailto:john@johnlague.com">john@johnlague.com</a>
-      <div class="foot-note">I'm open to helping early stage companies with acquisition.</div>
+      <div class="foot-note">I'm open to helping early stage companies with customer acquisition.</div>
     </div>
     <div class="foot-links">
       <a href="index.html">Home</a>
@@ -145,7 +151,7 @@
       <a href="https://github.com/jalague/">GitHub</a>
       <a href="downloads/john-lague-resume.pdf">Resume</a>
     </div>
-    <div class="copyright">&copy; johnlague.com, Pittsburgh, PA. Last updated Oct 28, 2026.</div>
+    <div class="copyright">&copy; johnlague.com, Pittsburgh, PA. Last updated Dec 23, 2026.</div>
   </div>
 </footer>
 
