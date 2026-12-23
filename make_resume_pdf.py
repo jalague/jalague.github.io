@@ -81,7 +81,7 @@ JOBS = [
         "Key resource for the SBA Paycheck Protection Program; processed and approved hundreds of small-business loans.",
     ]),
     ("Founder", "PocketPosture", "Jul 2019 \u2013 Aug 2020", [
-        "Ecommerce store for posture devices; broke even. A sandbox for unconventional marketing experiments.",
+        "Ecommerce store for posture devices. Space to test off-the-wall marketing ideas.",
     ]),
     ("Co-founder & COO", "Community Phone (Y Combinator W19)", "Dec 2017 \u2013 Jul 2019", [
         "Affordable cell service (MVNO). Bootstrapped $0 \u2192 $300K ARR in year one. Front-page Boston Globe coverage.",
